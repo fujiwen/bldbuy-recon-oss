@@ -258,14 +258,14 @@ Redis 集群场景可设置 `CELERY_BROKER_URL = 'redis://redis-cluster:6379/0'`
 ## 开发指南
 
 ```bash
-pytest test_*.py -v     # 运行测试（需先启动服务）
+python test_upload.py   # 冒烟测试（需先启动服务，默认端口 15002）
 
 pip install black flake8
 black utils/ tasks/ templates/
 flake8 utils/ tasks/
 ```
 
-交互式测试脚本位于项目根目录，默认访问端口 15002。功能边界见 `FEATURES_AND_LIMITS.md`。
+功能边界见 `FEATURES_AND_LIMITS.md`。
 
 ## 许可证
 

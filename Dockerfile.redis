@@ -1,0 +1,25 @@
+# ========================================
+# 拓易云对账通 Redis 镜像（离线部署用）
+# 基于 Alpine 构建轻量 Redis 服务
+# ========================================
+FROM alpine:latest
+
+LABEL maintainer="拓易云" \
+      description="拓易云对账通 - Redis 服务镜像"
+
+RUN apk update && \
+    apk add --no-cache \
+        redis \
+        tini \
+    && mkdir -p /data && chown redis:redis /data
+
+# Redis 配置：绑定所有接口、持久化到 /data
+COPY docker-redis.conf /usr/local/etc/redis/redis.conf
+RUN chown redis:redis /usr/local/etc/redis/redis.conf
+
+VOLUME /data
+EXPOSE 6379
+
+USER redis
+ENTRYPOINT ["tini", "--"]
+CMD ["redis-server", "/usr/local/etc/redis/redis.conf"]

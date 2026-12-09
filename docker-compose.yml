@@ -1,0 +1,103 @@
+# ========================================
+# 拓易云对账通 Docker Compose 编排文件
+# ========================================
+# 使用方法:
+#   启动:  docker compose up -d
+#   停止:  docker compose down
+#   查看:  docker compose ps
+#   日志:  docker compose logs -f
+#   构建:  docker compose build
+# ========================================
+
+version: "3.8"
+
+services:
+  # ---------- Redis 消息代理 ----------
+  redis:
+    image: redis:7-alpine
+    container_name: bldbuy-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - bldbuy-network
+
+  # ---------- Flask Web 应用 ----------
+  flask-app:
+    build: .
+    container_name: bldbuy-flask
+    restart: unless-stopped
+    ports:
+      - "15002:15002"
+    env_file:
+      - .env
+    environment:
+      - FLASK_ENV=production
+      - APP_PORT=15002
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+      - TZ=Asia/Shanghai
+    volumes:
+      - uploads_data:/app/uploads
+      - outputs_data:/app/outputs
+      - logs_data:/app/logs
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - bldbuy-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:15002/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ---------- Celery Worker ----------
+  celery-worker:
+    build: .
+    container_name: bldbuy-celery
+    restart: unless-stopped
+    command: ["celery"]
+    env_file:
+      - .env
+    environment:
+      - FLASK_ENV=production
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+      - TZ=Asia/Shanghai
+    volumes:
+      - uploads_data:/app/uploads
+      - outputs_data:/app/outputs
+      - logs_data:/app/logs
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - bldbuy-network
+
+volumes:
+  redis_data:
+    name: bldbuy-redis-data
+  uploads_data:
+    name: bldbuy-uploads
+  outputs_data:
+    name: bldbuy-outputs
+  logs_data:
+    name: bldbuy-logs
+
+networks:
+  bldbuy-network:
+    name: bldbuy-network
+    driver: bridge

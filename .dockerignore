@@ -1,0 +1,89 @@
+# ========================================
+# Docker 构建忽略文件
+# ========================================
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# 版本控制
+.git/
+.gitattributes
+.gitignore
+
+# 运行时数据（会在容器内重新创建）
+uploads/
+outputs/
+logs/
+*.log
+*.pid
+dump.rdb
+
+# Docker 相关
+.dockerignore
+docker-compose.yml
+docker-compose.offline.yml
+docker-offline-package/
+bldbuy-recon-offline-*.tar.gz
+build-offline.sh
+install-offline.sh
+Dockerfile*
+docker-compose*.yml
+# 保留构建需要的文件
+!docker-supervisord.conf
+!docker-redis.conf
+!docker-entrypoint.sh
+!docker-entrypoint-allinone.sh
+
+# 测试
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 备份
+*_backup_*/
+
+# 临时文件
+.DS_Store
+
+# 文档（可选，按需保留）
+Reference/
+*.md
+!README.md
+
+# IDE 配置
+.codebuddy/
+.trae/
+.claude/
+.opencode/
+.vscode/
+.agents/
+.codegraph/
+.superset/
+
+# 密钥、真实业务数据与内部部署脚本（绝不进入镜像）
+.env
+.env.*
+!.env.example
+*.xlsx
+*.xls
+*.rdb
+deploy*.sh
+Reference/

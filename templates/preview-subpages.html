@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拓易云对账通 v2.0 — 子页面预览</title>
+<link rel="stylesheet" href="static/css/style.css">
+<style>
+.preview-bar {
+  position: sticky; top: 0; z-index: 999;
+  background: var(--bg-overlay);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-1);
+  padding: var(--s-3) var(--s-6);
+  display: flex; align-items: center; gap: var(--s-3);
+  flex-wrap: wrap;
+}
+.preview-bar-label { font-size: var(--fs-caption); font-weight: var(--fw-semibold); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; margin-right: var(--s-2); }
+.preview-tab {
+  font-size: var(--fs-body); font-weight: var(--fw-medium);
+  color: var(--text-2); padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-full); cursor: pointer; border: none;
+  background: transparent; transition: all var(--d-fast) var(--ease-standard);
+}
+.preview-tab:hover { background: var(--bg-sunken); color: var(--text-1); }
+.preview-tab.active { background: var(--accent); color: var(--white); }
+.preview-spacer { flex: 1; }
+.page-view { display: none; }
+.page-view.active { display: block; }
+.mock-note {
+  background: var(--warning-soft); color: var(--warning-text);
+  padding: var(--s-2) var(--s-4); font-size: var(--fs-caption);
+  text-align: center; border-bottom: 1px solid var(--warning);
+}
+</style>
+</head>
+<body>
+
+<!-- Preview Switcher -->
+<div class="preview-bar">
+  <span class="preview-bar-label">v2.0 预览</span>
+  <button class="preview-tab active" onclick="switchPage('task')">任务状态页</button>
+  <button class="preview-tab" onclick="switchPage('error')">错误报告页</button>
+  <button class="preview-tab" onclick="switchPage('result')">处理结果页</button>
+  <div class="preview-spacer"></div>
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="切换主题" style="display:flex">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+  </button>
+</div>
+<div class="mock-note">这是 mock 数据预览 — 实际页面由 Flask 渲染，此处展示 v2.0 设计系统应用后的最终视觉效果</div>
+
+<!-- ====== Page 1: Task Status ====== -->
+<div class="page-view active" id="page-task">
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a class="navbar-brand" href="#">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>拓易云对账通</span>
+      </a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="#">首页</a>
+        <a class="nav-link" href="#features">功能特性</a>
+        <a class="nav-link" href="#steps">使用流程</a>
+      </div>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="container">
+      <div class="form-section">
+        <div class="form-card">
+          <div class="form-card-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <h2>任务状态</h2>
+          </div>
+          <div class="loading-spinner">
+            <div class="spinner-large"></div>
+            <h3 id="statusText" style="font-size:var(--fs-lg);color:var(--text-1)">正在处理...</h3>
+            <div style="width:100%;max-width:400px">
+              <div class="progress-bar" style="height:6px">
+                <div id="progressBar" class="progress-fill" style="width:65%"></div>
+              </div>
+            </div>
+            <p id="progressDetail" style="font-size:var(--fs-caption);color:var(--text-3)">正在解析 Excel 数据... (650/1000)</p>
+          </div>
+          <hr>
+          <div class="text-center">
+            <a href="#" class="btn-ghost" onclick="event.preventDefault()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+              返回首页
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ====== Page 2: Error Report ====== -->
+<div class="page-view" id="page-error">
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a class="navbar-brand" href="#">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>拓易云对账通</span>
+      </a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="#">首页</a>
+        <a class="nav-link" href="#features">功能特性</a>
+        <a class="nav-link" href="#steps">使用流程</a>
+      </div>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="container">
+      <div class="form-section">
+        <div class="form-card">
+          <div class="form-card-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2>错误报告</h2>
+          </div>
+          <div class="alert alert-error">
+            <p class="alert-title">处理过程中发生错误</p>
+            <div id="errorContent">
+              <p style="margin-bottom:var(--s-2)"><strong>会话ID：</strong>a3f7b2c1-9e8d-4f2a-b6c5-1a2b3c4d5e6f</p>
+              <p style="margin-bottom:var(--s-2)"><strong>错误类型：</strong>ValueError</p>
+              <p style="margin-bottom:var(--s-4)"><strong>错误信息：</strong>Excel 格式不正确，缺少必要的列：供应商名称、商品名称、数量、单价、金额</p>
+              <details class="details-panel">
+                <summary class="details-summary">查看详细错误信息</summary>
+                <div class="details-content"><pre>Traceback (most recent call last):
+  File "tasks/processing_task.py", line 45, in process_receipt_task
+    df = pd.read_excel(file_path)
+  File "utils/validator.py", line 23, in validate_columns
+    raise ValueError(f"缺少必要的列：{', '.join(missing)}")
+ValueError: Excel 格式不正确，缺少必要的列：供应商名称、商品名称、数量、单价、金额</pre></div>
+              </details>
+            </div>
+          </div>
+          <div class="text-center mt-6">
+            <a href="#" class="btn-primary" onclick="event.preventDefault()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+              返回首页
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ====== Page 3: Result ====== -->
+<div class="page-view" id="page-result">
+  <nav class="navbar">
+    <div class="navbar-container">
+      <a class="navbar-brand" href="#">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>拓易云对账通</span>
+      </a>
+      <div class="navbar-nav">
+        <a class="nav-link" href="#">首页</a>
+        <a class="nav-link" href="#features">功能特性</a>
+        <a class="nav-link" href="#steps">使用流程</a>
+      </div>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="container">
+      <div class="form-section">
+        <div class="form-card">
+          <div class="form-card-header">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <h2>处理结果</h2>
+          </div>
+          <div id="resultContainer">
+            <div class="alert alert-success">
+              <p class="alert-title">处理成功</p>
+              <p>共生成 <strong>5</strong> 个文件</p>
+            </div>
+            <div class="kpi-grid">
+              <div class="data-card">
+                <div class="data-card-label">酒店名称</div>
+                <div class="data-card-value" style="font-size:var(--fs-body)">上海拓易云大酒店</div>
+              </div>
+              <div class="data-card">
+                <div class="data-card-label">对账周期</div>
+                <div class="data-card-value" style="font-size:var(--fs-body)">06.01 - 06.30</div>
+              </div>
+              <div class="data-card">
+                <div class="data-card-label">供应商</div>
+                <div class="data-card-value">5</div>
+              </div>
+              <div class="data-card">
+                <div class="data-card-label">总记录数</div>
+                <div class="data-card-value">1,247</div>
+              </div>
+              <div class="data-card return-records-card">
+                <div class="data-card-label">
+                  <span class="return-count-badge">12</span>
+                  退货记录
+                </div>
+                <div class="return-company-list">
+                  <span class="return-company-tag">上海绿源蔬菜配送有限公司</span>
+                  <span class="return-company-tag">海之鲜水产供应商</span>
+                  <span class="return-company-tag">金麦面粉供应商</span>
+                </div>
+              </div>
+            </div>
+            <div id="cleanupTimer" class="mb-4" style="padding:var(--s-3);background:var(--error-soft);border:1px solid var(--error);color:var(--error-text);text-align:center;font-weight:var(--fw-medium);font-size:var(--fs-caption);border-radius:var(--r-md)">
+              <span id="timerText">文件将在 4:32 后自动删除</span>
+            </div>
+            <div class="section-label">确认函文件列表</div>
+            <div class="file-list">
+              <div class="file-item">
+                <a href="#" class="file-item-link" onclick="event.preventDefault()">
+                  <svg class="file-item-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div>
+                    <span class="file-item-name">示例供应商有限公司</span>
+                    <span class="file-item-size">示例供应商有限公司_确认函.xlsx</span>
+                  </div>
+                </a>
+                <span class="file-item-badge">24.50 KB</span>
+                <svg class="preview-icon" onclick="alert('预览功能仅在实际系统中可用')" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+              <div class="file-item">
+                <a href="#" class="file-item-link" onclick="event.preventDefault()">
+                  <svg class="file-item-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div>
+                    <span class="file-item-name">绿源蔬菜配送有限公司</span>
+                    <span class="file-item-size">绿源蔬菜配送有限公司_确认函.xlsx</span>
+                  </div>
+                </a>
+                <span class="file-item-badge">18.30 KB</span>
+                <svg class="preview-icon" onclick="alert('预览功能仅在实际系统中可用')" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+              <div class="file-item">
+                <a href="#" class="file-item-link" onclick="event.preventDefault()">
+                  <svg class="file-item-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div>
+                    <span class="file-item-name">海之鲜水产供应商</span>
+                    <span class="file-item-size">海之鲜水产供应商_确认函.xlsx</span>
+                  </div>
+                </a>
+                <span class="file-item-badge">31.20 KB</span>
+                <svg class="preview-icon" onclick="alert('预览功能仅在实际系统中可用')" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+              <div class="file-item">
+                <a href="#" class="file-item-link" onclick="event.preventDefault()">
+                  <svg class="file-item-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div>
+                    <span class="file-item-name">金麦面粉供应商</span>
+                    <span class="file-item-size">金麦面粉供应商_确认函.xlsx</span>
+                  </div>
+                </a>
+                <span class="file-item-badge">15.70 KB</span>
+                <svg class="preview-icon" onclick="alert('预览功能仅在实际系统中可用')" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+              <div class="file-item">
+                <a href="#" class="file-item-link" onclick="event.preventDefault()">
+                  <svg class="file-item-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div>
+                    <span class="file-item-name">丰收粮油有限公司</span>
+                    <span class="file-item-size">丰收粮油有限公司_确认函.xlsx</span>
+                  </div>
+                </a>
+                <span class="file-item-badge">22.10 KB</span>
+                <svg class="preview-icon" onclick="alert('预览功能仅在实际系统中可用')" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="text-center">
+            <a href="#" class="btn-ghost" onclick="event.preventDefault()">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+              返回首页
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <p class="footer-text">© 2026 拓易云对账通 — 自动化对账工具 | 快速 · 准确 · 安全 | 开源项目</p>
+      <div class="footer-links">
+        <span class="footer-link footer-link-disabled">使用指南</span>
+        <span class="footer-link footer-link-disabled">联系我们</span>
+        <span class="footer-link footer-link-disabled">隐私政策</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchPage(name) {
+  document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+}
+
+// 模拟进度条动画
+let pct = 65;
+setInterval(() => {
+  pct += Math.random() * 3;
+  if (pct > 95) pct = 65;
+  const bar = document.getElementById('progressBar');
+  if (bar) bar.style.width = pct + '%';
+}, 1500);
+
+// 模拟倒计时
+let timeLeft = 272;
+setInterval(() => {
+  timeLeft--;
+  if (timeLeft < 0) timeLeft = 300;
+  const m = Math.floor(timeLeft / 60);
+  const s = String(timeLeft % 60).padStart(2, '0');
+  const el = document.getElementById('timerText');
+  if (el) el.textContent = `文件将在 ${m}:${s} 后自动删除`;
+}, 1000);
+</script>
+</body>
+</html>

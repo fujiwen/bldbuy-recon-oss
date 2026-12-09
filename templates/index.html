@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+
+{% block title %}拓易云对账通 — 酒店供应商自动化对账工具{% endblock %}
+
+{% block nav %}
+<div class="nav-shell" data-od-id="topnav">
+  <header class="nav">
+    <span class="brand"><span class="brand-mark"></span>拓易云对账通</span>
+    <ul class="nav-links">
+      <li><a href="#how">工作流程</a></li>
+      <li><a href="#features">功能</a></li>
+      <li><a href="#install">桌面安装</a></li>
+    </ul>
+    <a href="/app">
+      <button class="pill">
+        <span>开始处理</span>
+        <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
+      </button>
+    </a>
+  </header>
+</div>
+{% endblock %}
+
+{% block content %}
+<!-- ============ HERO ============ -->
+<section class="wrap hero reveal" data-od-id="hero">
+  <div class="hero-grid">
+<div>
+    <span class="eyebrow"><span class="dot"></span>酒店供应链 · 自动化对账</span>
+    <h1 style="font-size:clamp(48px,7vw,88px);font-weight:700;line-height:0.96;letter-spacing:-0.038em;margin:22px 0 28px;max-width:14ch">
+      几分钟完成<br>几天对账工作
+    </h1>
+    <p style="color:var(--muted);font-size:18px;max-width:52ch;margin:0 0 34px;line-height:1.55">
+      自动解析收货明细报表，按供应商智能分组生成对账单与确认函。从 Excel 到可交付文件，耗时从几天缩短到几分钟。
+    </p>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <a href="/app">
+        <button class="pill" style="padding:9px 7px 9px 22px;font-size:14.5px">
+          <span>免费开始使用</span>
+          <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
+        </button>
+      </a>
+      <a href="#how" style="display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,0.5);box-shadow:inset 0 0 0 1px var(--hairline-strong);font:500 13.5px/1 var(--sans);color:var(--ink);text-decoration:none;transition:background 300ms var(--ease)">
+        了解工作流程
+      </a>
+    </div>
+  </div>
+
+  <!-- Double-bezel preview card -->
+  <aside class="shell" style="padding:8px" data-od-id="hero-preview">
+    <div class="core" style="padding:18px">
+      <div style="display:flex;gap:6px;margin-bottom:14px">
+        <span style="width:8px;height:8px;border-radius:999px;background:rgba(10,10,10,0.10)"></span>
+        <span style="width:8px;height:8px;border-radius:999px;background:rgba(10,10,10,0.10)"></span>
+        <span style="width:8px;height:8px;border-radius:999px;background:rgba(10,10,10,0.10)"></span>
+        <span style="margin-left:8px;font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase">对账单预览</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="grid-column:span 2;border-radius:14px;background:rgba(255,255,255,0.8);box-shadow:inset 0 0 0 1px var(--hairline);padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px">供应商</div>
+              <div style="font-size:13px;font-weight:700;letter-spacing:-0.01em">示例供应商名称</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px">对账金额</div>
+              <div style="font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:-0.03em">¥48,236.50</div>
+            </div>
+          </div>
+        </div>
+        <div style="border-radius:14px;background:rgba(255,255,255,0.8);box-shadow:inset 0 0 0 1px var(--hairline);padding:12px">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px">供应商数</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;line-height:1;margin-top:4px">12</div>
+        </div>
+        <div style="border-radius:14px;background:rgba(255,255,255,0.8);box-shadow:inset 0 0 0 1px var(--hairline);padding:12px">
+          <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:4px">记录数</div>
+          <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;line-height:1;margin-top:4px">2,847</div>
+        </div>
+        <div style="grid-column:span 2;border-radius:14px;background:rgba(255,255,255,0.8);box-shadow:inset 0 0 0 1px var(--hairline);padding:12px">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 0 rgba(31,77,63,0.4);animation:pulse 2.4s var(--ease) infinite"></span>
+            <div>
+              <div style="font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase">处理状态</div>
+              <div style="font-size:11px;margin-top:2px">已解析 · 按供应商分组完成 · 可生成确认函</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  </div>
+  <!-- Stats integrated into hero -->
+  <div class="hero-stats" data-od-id="stats">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    <div style="padding:8px;border-radius:var(--shell-radius);background:rgba(255,255,255,0.5);box-shadow:inset 0 1px 0 var(--innerlight),0 0 0 1px var(--hairline),0 24px 48px -28px rgba(10,10,10,0.18)">
+      <div class="core" style="padding:20px;background:#FCFCFA">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">处理时间</div>
+        <div style="font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1"><span style="font-size:44px">3</span><small style="font-size:14px;color:var(--muted);margin-left:4px">分钟</small></div>
+      </div>
+    </div>
+    <div style="padding:8px;border-radius:var(--shell-radius);background:rgba(255,255,255,0.5);box-shadow:inset 0 1px 0 var(--innerlight),0 0 0 1px var(--hairline),0 24px 48px -28px rgba(10,10,10,0.18)">
+      <div class="core" style="padding:20px;background:#FCFCFA;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px">输出模式</div>
+        <div style="font-size:15px;font-weight:700;letter-spacing:-0.01em;line-height:1.35">单一供应商<span style="color:var(--muted);font-weight:400;margin:0 4px">/</span>分税生成</div>
+        <div style="font-size:11px;color:var(--muted);margin-top:4px">按需选择输出方式</div>
+      </div>
+    </div>
+    <div style="padding:8px;border-radius:var(--shell-radius);background:rgba(255,255,255,0.5);box-shadow:inset 0 1px 0 var(--innerlight),0 0 0 1px var(--hairline),0 24px 48px -28px rgba(10,10,10,0.18)">
+      <div class="core" style="padding:20px;background:#FCFCFA">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">支持格式</div>
+        <div style="font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1"><span style="font-size:44px">.xlsx</span><small style="font-size:14px;color:var(--muted);margin-left:4px">等</small></div>
+      </div>
+    </div>
+    <div style="padding:8px;border-radius:var(--shell-radius);background:rgba(255,255,255,0.5);box-shadow:inset 0 1px 0 var(--innerlight),0 0 0 1px var(--hairline),0 24px 48px -28px rgba(10,10,10,0.18)">
+      <div class="core" style="padding:20px;background:#FCFCFA">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px">部署方式</div>
+        <div style="font-size:36px;font-weight:700;letter-spacing:-0.04em;line-height:1"><span style="font-size:44px">SaaS</span><small style="font-size:14px;color:var(--muted);margin-left:4px">免安装</small></div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="wrap block reveal" id="how" style="padding:80px 28px" data-od-id="how-it-works">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:48px">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>01 · 工作流程</span>
+      <h2 style="font-size:clamp(38px,5vw,56px);font-weight:700;letter-spacing:-0.035em;line-height:1;margin:16px 0 0;max-width:14ch">三步完成对账</h2>
+    </div>
+    <p style="color:var(--muted);font-size:16px;max-width:46ch;margin:0;line-height:1.55">上传酒店收货明细报表，系统自动解析、按供应商分组，生成对账单与确认函。无需学习，无需配置。</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="b-card">
+      <div class="core">
+        <div class="meta">step 01</div>
+        <h3>上传报表</h3>
+        <p>上传「收货单商品明细」Excel 文件，填写酒店基本信息。支持 .xlsx 和 .xls 格式，最大 50MB。</p>
+        <div style="margin-top:20px;font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-0.04em;color:var(--accent);opacity:0.2">01</div>
+      </div>
+    </div>
+    <div class="b-card">
+      <div class="core">
+        <div class="meta">step 02</div>
+        <h3>智能解析</h3>
+        <p>系统自动识别收货明细，按供应商智能分组、计算金额汇总、标记退货记录、区分员工与非员工消费。</p>
+        <div style="margin-top:20px;font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-0.04em;color:var(--accent);opacity:0.2">02</div>
+      </div>
+    </div>
+    <div class="b-card">
+      <div class="core">
+        <div class="meta">step 03</div>
+        <h3>下载结果</h3>
+        <p>按供应商下载对账单 Excel 文件。可选生成供应商对账确认函，一键下载 ZIP 包。文件 5 分钟后自动清理。</p>
+        <div style="margin-top:20px;font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-0.04em;color:var(--accent);opacity:0.2">03</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES BENTO ============ -->
+<section class="block reveal" id="features" style="padding:80px 0" data-od-id="features">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px">
+      <span class="eyebrow"><span class="dot"></span>02 · 核心功能</span>
+      <h2 style="font-size:clamp(38px,5vw,56px);font-weight:700;letter-spacing:-0.035em;line-height:1;margin:16px auto 0;max-width:14ch">不止是对账</h2>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px">
+      <!-- Wide: smart parsing -->
+      <div class="b-card" style="grid-column:span 3;grid-row:span 2">
+        <div class="core">
+          <div class="meta">01 · 智能解析</div>
+          <h3>自动识别收货明细结构。</h3>
+          <p>无需手动整理报表格式。系统自动识别商品名称、数量、单价、金额列，智能处理退货记录标记。</p>
+          <div style="margin-top:auto;padding:14px;border-radius:16px;background:#0E0E0E;color:#ECECEA;font-family:var(--mono);font-size:11px;line-height:1.65;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05);overflow:hidden">
+            <span style="color:#5A8C7A">已识别</span> 12 个供应商 · <span style="color:#5A8C7A">2,847</span> 条记录<br>
+            <span style="color:#C9B79A">退货标记</span> 3 家供应商涉及退货<br>
+            <span style="color:rgba(236,236,234,0.4)">处理耗时 1.2s</span>
+          </div>
+        </div>
+      </div>
+      <!-- Tall: grouping -->
+      <div class="b-card" style="grid-column:span 3">
+        <div class="core">
+          <div class="meta">02 · 供应商分组</div>
+          <h3>智能分组，一目了然。</h3>
+          <p>自动按供应商名称聚合数据，生成每个供应商的对账汇总。支持按供应商+税率维度拆分。</p>
+        </div>
+      </div>
+      <!-- letter -->
+      <div class="b-card" style="grid-column:span 3">
+        <div class="core">
+          <div class="meta">03 · 确认函生成</div>
+          <h3>自动生成对账确认函。</h3>
+          <p>为每个供应商生成正式对账确认函，包含金额汇总、周期、联系人信息，可直接分发。</p>
+        </div>
+      </div>
+      <!-- small cards -->
+      <div class="b-card" style="grid-column:span 2">
+        <div class="core">
+          <div class="meta">04 · 退货识别</div>
+          <h3>自动标记退货。</h3>
+          <p>识别退货记录并单独标注，在汇总中突出显示涉及退货的供应商。</p>
+        </div>
+      </div>
+      <div class="b-card" style="grid-column:span 2">
+        <div class="core">
+          <div class="meta">05 · 员工区分</div>
+          <h3>员餐/非员餐分离。</h3>
+          <p>配置员工餐厅名称后自动区分员工与非员工消费，便于成本核算。</p>
+        </div>
+      </div>
+      <div class="b-card" style="grid-column:span 2">
+        <div class="core">
+          <div class="meta">06 · 在线预览</div>
+          <h3>Excel 在线预览。</h3>
+          <p>生成的文件可直接在浏览器中预览，支持多工作表切换，无需额外软件。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<section class="marquee reveal" style="padding:56px 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent)">
+  <div class="marquee-track" style="display:flex;gap:64px;width:max-content;animation:track 32s linear infinite;will-change:transform" onmouseenter="this.style.animationPlayState='paused'" onmouseleave="this.style.animationPlayState='running'">
+    <span style="font-weight:700;font-size:20px;letter-spacing:-0.02em;color:var(--ink);opacity:0.5;white-space:nowrap">洲际酒店集团<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>万豪国际<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>希尔顿<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>雅高<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>温德姆<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>锦江<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>华住<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>首旅如家<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em></span>
+    <span style="font-weight:700;font-size:20px;letter-spacing:-0.02em;color:var(--ink);opacity:0.5;white-space:nowrap" aria-hidden="true">洲际酒店集团<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>万豪国际<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>希尔顿<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>雅高<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>温德姆<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>锦江<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>华住<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em>首旅如家<em style="font-style:normal;color:var(--muted);margin:0 12px">·</em></span>
+  </div>
+</section>
+
+
+<!-- ============ PWA INSTALL ============ -->
+<section class="wrap block reveal" id="install" style="padding:80px 28px 64px" data-od-id="pwa-install">
+  <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:center">
+    <!-- Left: copy -->
+    <div>
+      <span class="eyebrow"><span class="dot"></span>03 · 桌面应用</span>
+      <h2 style="font-size:clamp(38px,5vw,56px);font-weight:700;letter-spacing:-0.035em;line-height:1;margin:16px 0 20px;max-width:14ch">
+        装上桌面，<br>随时打开就用
+      </h2>
+      <p style="color:var(--muted);font-size:16px;max-width:42ch;margin:0 0 28px;line-height:1.55">
+        拓易云对账通支持 PWA，可一键安装到桌面或主屏幕。安装后像原生应用一样运行，自动更新，无需每次输入网址。
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="pill" style="padding:9px 7px 9px 22px;font-size:14.5px;border:none;cursor:pointer" onclick="pwaGuideOpen()">
+          <span>安装到桌面</span>
+          <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M6 1v8M3 6l3 3 3-3M2 11h8"/></svg></span>
+        </button>
+        <a href="#install-guide" style="display:inline-flex;align-items:center;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,0.5);box-shadow:inset 0 0 0 1px var(--hairline-strong);font:500 13.5px/1 var(--sans);color:var(--ink);text-decoration:none;transition:background 300ms var(--ease)">
+          查看安装指引
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: visual guide card -->
+    <div id="install-guide" class="shell" style="padding:8px" data-od-id="pwa-guide-card">
+      <div class="core" style="padding:28px">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+          <div style="width:48px;height:48px;border-radius:14px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(31,77,63,0.3)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#F2F2F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:24px;height:24px">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M12 8v8"/><path d="M8 12h8"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:16px;font-weight:700;letter-spacing:-0.01em">对账通 · 桌面版</div>
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.14em;text-transform:uppercase;margin-top:2px">PWA · 免安装 · 自动更新</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <!-- Feature highlights -->
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.6);box-shadow:inset 0 0 0 1px var(--hairline)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            <div>
+              <div style="font-size:14px;font-weight:600">一键启动</div>
+              <div style="font-size:12px;color:var(--muted)">桌面图标点击即用，无需浏览器</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.6);box-shadow:inset 0 0 0 1px var(--hairline)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0">
+              <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+            </svg>
+            <div>
+              <div style="font-size:14px;font-weight:600">自动更新</div>
+              <div style="font-size:12px;color:var(--muted)">打开即用最新版本，无需手动升级</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,0.6);box-shadow:inset 0 0 0 1px var(--hairline)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;flex-shrink:0">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <div>
+              <div style="font-size:14px;font-weight:600">独立窗口</div>
+              <div style="font-size:12px;color:var(--muted)">像原生应用一样独立运行</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick steps preview -->
+        <div style="margin-top:20px;padding:16px;border-radius:14px;background:rgba(31,77,63,0.04);box-shadow:inset 0 0 0 1px rgba(31,77,63,0.08)">
+          <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">快速安装 · 3步</div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+              <span style="width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">1</span>
+              点击安装
+            </div>
+            <span style="color:var(--muted);font-size:12px">→</span>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+              <span style="width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">2</span>
+              确认弹窗
+            </div>
+            <span style="color:var(--muted);font-size:12px">→</span>
+            <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink)">
+              <span style="width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--canvas);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0">3</span>
+              桌面启动
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing reveal" style="padding:112px 0;margin:56px 28px 28px;border-radius:40px;background:linear-gradient(180deg,#131313 0%,#050505 100%);color:#F2F2F0;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08),0 30px 80px -40px rgba(10,10,10,0.6)" data-od-id="closing">
+  <div style="position:absolute;inset:0;background:radial-gradient(700px 360px at 30% 0%,rgba(90,140,122,0.32),transparent 70%);pointer-events:none"></div>
+  <div style="position:relative;max-width:1040px;padding:0 20px;margin:0 auto;text-align:center">
+    <h2 style="font-size:clamp(40px,5.5vw,72px);font-weight:700;letter-spacing:-0.035em;line-height:1;margin:0 0 18px;max-width:18ch;margin-inline:auto">把时间还给酒店财务，<br>而不是 Excel</h2>
+    <p style="color:rgba(242,242,240,0.65);font-size:17px;margin:0 auto 32px;max-width:48ch;line-height:1.55">上传文件，点击开始，下载结果。这就是拓易云对账通的全部操作。无需培训，无需改变现有流程。</p>
+    <a href="/app">
+      <button class="pill" style="background:var(--canvas);color:var(--ink);padding:9px 7px 9px 24px;font-size:14.5px">
+        <span>开始免费使用</span>
+        <span class="icon-wrap" style="background:rgba(10,10,10,0.08)"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
+      </button>
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<style>
+  /* Landing page specific styles */
+    .hero { min-height: 100dvh; padding: 64px 28px 48px; display: flex; flex-direction: column; gap: 40px; justify-content: center; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+  .hero-stats { padding-top: 8px; }
+  .hero-stats > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .hero-stats .core { border-radius: var(--core-radius); }
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero { min-height: auto; padding-top: 48px; padding-bottom: 48px; }
+    [data-od-id="stats"] > div { grid-template-columns: repeat(2, 1fr) !important; }
+    [data-od-id="how-it-works"] > div:last-child { grid-template-columns: 1fr !important; }
+    [data-od-id="features"] > div > div:last-child { grid-template-columns: 1fr !important; }
+    [data-od-id="features"] [style*="grid-column:span"] { grid-column: span 1 !important; grid-row: auto !important; }
+    .closing { margin: 28px 16px !important; padding: 80px 0 !important; }
+    [data-od-id="pwa-install"] > div { grid-template-columns: 1fr !important; gap: 32px !important; }
+  }
+  @media (max-width: 600px) {
+    [data-od-id="stats"] > div { grid-template-columns: 1fr !important; }
+  }
+  @keyframes track { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(31,77,63,0.4); }
+    70%  { box-shadow: 0 0 0 10px rgba(31,77,63,0); }
+    100% { box-shadow: 0 0 0 0 rgba(31,77,63,0); }
+  }
+</style>
+{% endblock %}

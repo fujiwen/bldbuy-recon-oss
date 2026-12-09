@@ -1,0 +1,488 @@
+{% extends "base.html" %}
+
+{% block title %}拓易云对账通 · 开始处理{% endblock %}
+
+{% block nav %}
+<div class="nav-shell" data-od-id="app-nav">
+  <header class="nav">
+    <a href="/" class="nav-back">
+      <svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M9.5 6h-7M6 9.5L2.5 6 6 2.5"/></svg>
+      返回首页
+    </a>
+    <span class="brand" style="margin-left:4px"><span class="brand-mark"></span>拓易云对账通</span>
+  </header>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="wrap reveal" style="padding:48px 28px 80px" data-od-id="upload-section">
+  <div class="form-shell shell">
+    <div class="core" style="padding:32px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        <h2 style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin:0;flex:1">上传收货明细文件</h2>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0.1em">报表: 收货单商品明细</span>
+      </div>
+
+      <form id="uploadForm">
+        <!-- Row 1: Hotel Name + Address -->
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="hotelName">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              酒店名称 <span class="required">*</span>
+            </label>
+            <input type="text" class="form-input" id="hotelName" name="hotel_name" required placeholder="请输入酒店名称" autocomplete="organization">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="hotelAddress">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              酒店地址
+            </label>
+            <input type="text" class="form-input" id="hotelAddress" name="hotel_address" placeholder="请输入酒店地址" autocomplete="street-address">
+          </div>
+        </div>
+
+        <!-- Row 2: Contact + Email + Employee Dept -->
+        <div class="form-row-3">
+          <div class="form-group">
+            <label class="form-label" for="financeContact">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0z"/><path d="M12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              财务部联系人
+            </label>
+            <input type="text" class="form-input" id="financeContact" name="finance_contact" placeholder="联系人及电话">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="emailAddress">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8"/><path d="M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              电子邮箱
+            </label>
+            <input type="email" class="form-input" id="emailAddress" name="email_address" placeholder="接收确认函的邮箱">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="employeeDepartment">
+              <svg viewBox="0 0 24 24" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              员工餐厅名称 <span class="form-label-note">用于区分员餐/非员餐</span>
+            </label>
+            <input type="text" class="form-input" id="employeeDepartment" name="employee_department" placeholder="员工餐厅（默认）" autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Output Mode -->
+        <div class="form-group">
+          <label class="form-label">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+            输出方式 <span class="required">*</span>
+          </label>
+          <div class="radio-group">
+            <label class="radio-card selected" onclick="selectRadio(this)">
+              <input type="radio" name="output_mode" value="single" checked>
+              <svg class="radio-card-svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+              <div><div class="radio-card-label">按供应商</div><div class="radio-card-desc">单一供应商输出</div></div>
+            </label>
+            <label class="radio-card" onclick="selectRadio(this)">
+              <input type="radio" name="output_mode" value="by_tax_all">
+              <svg class="radio-card-svg" viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+              <div><div class="radio-card-label">按供应商 + 税率</div><div class="radio-card-desc">分税率输出</div></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Confirmation Letter -->
+        <div class="form-group">
+          <label class="checkbox-card checked" onclick="toggleCheckbox(this)">
+            <input type="checkbox" id="generateLetter" name="generate_letter" value="true" checked>
+            <div class="checkbox-indicator">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#F2F2F0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12l5 5L20 7"/>
+              </svg>
+            </div>
+            <div class="checkbox-card-content">
+              <span class="checkbox-card-label">生成供应商对账确认函</span>
+              <span class="checkbox-card-desc">为每个供应商自动生成对账确认函</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- File Upload Zone -->
+        <div class="form-group">
+          <label class="form-label">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            选择文件 <span class="required">*</span>
+          </label>
+          <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" name="file" accept=".xlsx,.xls" style="display:none">
+            <svg class="upload-zone-icon" viewBox="0 0 24 24" stroke-width="1.5"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            <p class="upload-zone-text">点击或拖拽 Excel 文件到此处</p>
+            <p class="upload-zone-hint">支持 .xlsx .xls 格式，最大 50MB</p>
+          </div>
+          <div id="fileInfo" class="file-info" style="display:none">
+            <svg class="file-info-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="file-info-content">
+              <span class="file-info-name" id="fileName"></span>
+              <span class="file-info-size" id="fileSize"></span>
+            </div>
+            <button type="button" class="file-info-remove" onclick="removeFile()">×</button>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section" id="progressSection">
+          <div class="progress-header">
+            <span class="progress-label">处理进度</span>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width:0%"></div>
+          </div>
+          <p class="progress-text" id="progressText">准备中...</p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-primary" id="submitBtn" style="margin-top:24px">
+          <span class="spinner" id="btnSpinner" style="display:none"></span>
+          <span id="btnText">开始处理</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Result Modal Content -->
+<div class="modal-backdrop" id="resultBackdrop" onclick="closeModal()"></div>
+<div class="modal" id="resultModal">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <svg viewBox="0 0 24 24" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <h3>处理结果</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="resultContent"></div>
+    <div class="modal-footer" id="resultFooter">
+      <div id="resultFooterActions"></div>
+      <a href="/" class="pill-outline" style="text-decoration:none;font-size:12px;padding:9px 16px">返回首页</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+/* ========================================
+   拓易云对账通 · Soft Premium — app.js
+   ======================================== */
+
+/* ---- Radio & Checkbox Toggles ---- */
+function selectRadio(el) {
+  el.parentElement.querySelectorAll('.radio-card').forEach(function(c) { c.classList.remove('selected'); });
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+}
+function toggleCheckbox(el) {
+  var cb = el.querySelector('input');
+  cb.checked = !cb.checked;
+  el.classList.toggle('checked', cb.checked);
+  var email = document.getElementById('emailAddress');
+  if (email) { email.disabled = !cb.checked; email.parentElement.style.opacity = cb.checked ? '1' : '0.4'; }
+}
+
+/* ---- Init ---- */
+document.addEventListener('DOMContentLoaded', function() {
+  var uploadForm = document.getElementById('uploadForm');
+  var uploadZone = document.getElementById('uploadZone');
+  var fileInput = document.getElementById('fileInput');
+  var fileInfo = document.getElementById('fileInfo');
+  var fileName = document.getElementById('fileName');
+  var fileSize = document.getElementById('fileSize');
+  var progressSection = document.getElementById('progressSection');
+  var progressFill = document.getElementById('progressFill');
+  var progressPercent = document.getElementById('progressPercent');
+  var progressText = document.getElementById('progressText');
+  var submitBtn = document.getElementById('submitBtn');
+  var btnSpinner = document.getElementById('btnSpinner');
+  var btnText = document.getElementById('btnText');
+  var resultContent = document.getElementById('resultContent');
+  var resultModal = document.getElementById('resultModal');
+  var resultBackdrop = document.getElementById('resultBackdrop');
+  var resultFooter = document.getElementById('resultFooterActions');
+
+  var STORAGE_KEYS = {
+    hotelName: 'recon_hotel_name',
+    hotelAddress: 'recon_hotel_address',
+    financeContact: 'recon_finance_contact',
+    emailAddress: 'recon_email_address',
+    employeeDepartment: 'recon_employee_department'
+  };
+
+  /* ---- Persisted form data ---- */
+  function loadSavedInfo() {
+    var ids = ['hotelName','hotelAddress','financeContact','emailAddress','employeeDepartment'];
+    ids.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el && localStorage.getItem(STORAGE_KEYS[id])) el.value = localStorage.getItem(STORAGE_KEYS[id]);
+    });
+  }
+  function saveHotelInfo() {
+    var ids = ['hotelName','hotelAddress','financeContact','emailAddress','employeeDepartment'];
+    ids.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) localStorage.setItem(STORAGE_KEYS[id], el.value.trim());
+    });
+  }
+  loadSavedInfo();
+  var saveIds = ['hotelName','hotelAddress','financeContact','emailAddress','employeeDepartment'];
+  saveIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', saveHotelInfo);
+  });
+
+  /* ---- Drag & Drop ---- */
+  uploadZone.addEventListener('dragover', function(e) { e.preventDefault(); uploadZone.classList.add('dragover'); });
+  uploadZone.addEventListener('dragleave', function() { uploadZone.classList.remove('dragover'); });
+  uploadZone.addEventListener('drop', function(e) {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function() {
+    if (fileInput.files.length > 0) handleFile(fileInput.files[0]);
+  });
+
+  function handleFile(file) {
+    var result = validateExcelFile(file);
+    if (!result.valid) { Toast.show(result.message, 'error'); return; }
+    fileInput.files = createFileList(file);
+    showFileInfo(file);
+  }
+
+  function showFileInfo(file) {
+    uploadZone.style.display = 'none';
+    fileInfo.style.display = 'flex';
+    fileName.textContent = file.name;
+    fileSize.textContent = formatFileSize(file.size);
+  }
+
+  window.removeFile = function() {
+    fileInput.value = '';
+    fileInfo.style.display = 'none';
+    uploadZone.style.display = 'block';
+  };
+
+  /* ---- Submit & Polling ---- */
+  var currentSessionId = null;
+
+  uploadForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    var hotelName = document.getElementById('hotelName').value.trim();
+    var file = fileInput.files[0];
+
+    if (!hotelName) { Toast.show('请输入酒店名称', 'error'); return; }
+    if (!file) { Toast.show('请选择文件', 'error'); return; }
+
+    submitBtn.disabled = true;
+    btnSpinner.style.display = 'inline-block';
+    btnText.textContent = '上传中...';
+    progressSection.classList.add('active');
+    progressFill.style.width = '0%';
+    progressFill.classList.remove('bg-success', 'bg-danger');
+    progressPercent.textContent = '0%';
+    progressText.textContent = '正在上传文件...';
+
+    try {
+      var formData = new FormData(uploadForm);
+      var csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+      var res = await fetch('/upload', {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-CSRFToken': csrfToken }
+      });
+      var data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || '上传失败');
+
+      currentSessionId = data.session_id;
+      btnText.textContent = '处理中...';
+
+      var monitor = new TaskMonitor(data.task_id, {
+        onProgress: function(current, total, status) {
+          var pct = Math.round((current / total) * 100);
+          progressFill.style.width = pct + '%';
+          progressPercent.textContent = pct + '%';
+          progressText.textContent = status;
+        },
+        onSuccess: function(result) { showSuccessResult(result); },
+        onError: function(error) { showErrorResult(error); }
+      });
+      monitor.start();
+
+    } catch (err) {
+      Toast.show(err.message, 'error');
+      resetSubmitState();
+    }
+  });
+
+  function resetSubmitState() {
+    submitBtn.disabled = false;
+    btnSpinner.style.display = 'none';
+    btnText.textContent = '开始处理';
+    progressSection.classList.remove('active');
+  }
+
+  /* ---- Success Result ---- */
+  function showSuccessResult(result) {
+    resetSubmitState();
+    progressFill.style.width = '100%';
+    progressPercent.textContent = '100%';
+    progressText.textContent = '处理完成！';
+    progressFill.classList.add('bg-success');
+
+    var generateLetter = result.summary.generate_letter === true || result.summary.generate_letter === 'true';
+    var letterFiles = result.files.filter(function(f) { return f.file_name.includes('确认函'); });
+    var normalFiles = result.files.filter(function(f) { return !f.file_name.includes('确认函'); });
+    var isLetterMode = generateLetter && letterFiles.length > 0;
+    var showFiles = isLetterMode ? letterFiles : normalFiles;
+
+    var returnCount = result.summary.return_records || 0;
+    var returnSuppliers = result.summary.return_suppliers || [];
+
+    var html = '';
+    html += '<div class="alert alert-success"><p class="alert-title">处理成功</p><p>共生成 <strong>' + showFiles.length + '</strong> 个文件</p></div>';
+    html += '<div class="kpi-grid">';
+    html += '<div class="data-card"><div class="data-card-label">酒店名称</div><div class="data-card-value" style="font-size:16px">' + escapeHtml(result.summary.hotel_name) + '</div></div>';
+    html += '<div class="data-card"><div class="data-card-label">对账周期</div><div class="data-card-value" style="font-size:16px">' + escapeHtml(result.summary.date_range) + '</div></div>';
+    html += '<div class="data-card"><div class="data-card-label">供应商</div><div class="data-card-value">' + result.summary.supplier_count + '</div></div>';
+    html += '<div class="data-card"><div class="data-card-label">总记录数</div><div class="data-card-value">' + result.summary.total_records + '</div></div>';
+
+    if (returnCount > 0) {
+      html += '<div class="data-card" style="grid-column:span 2"><div class="data-card-label"><span class="return-count-badge">' + returnCount + '</span> 退货记录</div><div class="return-company-list">';
+      returnSuppliers.forEach(function(name) { html += '<span class="return-company-tag">' + escapeHtml(name) + '</span>'; });
+      html += '</div></div>';
+    } else {
+      html += '<div class="data-card return-records-empty"><div class="data-card-label">退货记录</div><div class="data-card-value">暂无退货记录</div></div>';
+    }
+    html += '</div>';
+
+    var downloadHtml = '';
+    if (isLetterMode) {
+      if (result.letter_zip_file) {
+        html += '<div id="cleanupTimer" style="margin-bottom:16px;padding:12px 16px;border-radius:12px;background:var(--error-soft);box-shadow:inset 0 0 0 1px rgba(179,58,58,0.15);color:var(--error);text-align:center;font-weight:600;font-size:13px"><span id="timerText">文件将在 5:00 后自动删除</span></div>';
+        downloadHtml = '<a href="/download/zip/' + currentSessionId + '/letter" class="pill" style="text-decoration:none;flex:1;padding:10px 20px;font-size:13px">下载供应商对账确认函 ZIP <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></a>';
+      }
+      html += '<div class="section-label">确认函文件列表</div><div class="file-list">';
+    } else {
+      if (result.zip_file) {
+        html += '<div id="cleanupTimer" style="margin-bottom:16px;padding:12px 16px;border-radius:12px;background:var(--error-soft);box-shadow:inset 0 0 0 1px rgba(179,58,58,0.15);color:var(--error);text-align:center;font-weight:600;font-size:13px"><span id="timerText">文件将在 5:00 后自动删除</span></div>';
+        downloadHtml = '<a href="/download/zip/' + currentSessionId + '" class="pill" style="text-decoration:none;flex:1;padding:10px 20px;font-size:13px">下载 ZIP 压缩包 <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span></a>';
+      }
+      html += '<div class="section-label">文件列表</div><div class="file-list">';
+    }
+
+    showFiles.forEach(function(file) {
+      var sizeText = (file.file_size / 1024).toFixed(2) + ' KB';
+      html += '<div class="file-item">';
+      html += '<a href="/download/' + currentSessionId + '/' + file.file_name + '" class="file-item-link">';
+      html += '<svg class="file-item-icon" viewBox="0 0 24 24" stroke-width="2"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>';
+      html += '<div><span class="file-item-name">' + escapeHtml(file.supplier_name) + '</span><span class="file-item-size">' + escapeHtml(file.file_name) + '</span></div>';
+      html += '</a>';
+      html += '<span class="file-item-badge">' + sizeText + '</span>';
+      html += '<svg class="preview-icon" onclick="previewExcel(\'' + currentSessionId + '\',\'' + file.file_name.replace(/'/g, "\\'") + '\')" viewBox="0 0 24 24" stroke-width="2" title="预览"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    resultContent.innerHTML = html;
+    if (resultFooter) resultFooter.innerHTML = downloadHtml;
+
+    startCleanupTimer();
+    openModal();
+  }
+
+  /* ---- Error Result ---- */
+  function showErrorResult(error) {
+    resetSubmitState();
+    progressFill.style.width = '100%';
+    progressFill.classList.add('bg-danger');
+    progressText.textContent = '处理失败';
+
+    var html = '<div class="alert alert-error"><p class="alert-title">处理失败</p><p style="margin-bottom:8px"><strong>错误类型：</strong>' + escapeHtml(error.type || '未知错误') + '</p><p><strong>错误信息：</strong>' + escapeHtml(error.message || '未知错误') + '</p></div>';
+    if (error.traceback) {
+      html += '<details class="details-panel"><summary class="details-summary">查看详细错误信息</summary><div class="details-content"><pre>' + escapeHtml(error.traceback) + '</pre></div></details>';
+    }
+    resultContent.innerHTML = html;
+    if (resultFooter) resultFooter.innerHTML = '';
+    openModal();
+  }
+
+  /* ---- Cleanup Timer ---- */
+  function startCleanupTimer() {
+    var timeLeft = 300;
+    var timer = setInterval(function() {
+      timeLeft--;
+      var m = Math.floor(timeLeft / 60);
+      var s = String(timeLeft % 60).padStart(2, '0');
+      var el = document.getElementById('timerText');
+      if (el) el.textContent = '文件将在 ' + m + ':' + s + ' 后自动删除';
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        fetch('/cleanup/' + currentSessionId, { method: 'POST' });
+        if (el) el.textContent = '文件已删除';
+        var div = document.getElementById('cleanupTimer');
+        if (div) { div.style.background = 'var(--success-soft)'; div.style.color = 'var(--success)'; }
+      }
+    }, 1000);
+  }
+
+  /* ---- Modal Controls ---- */
+  window.openModal = function() {
+    resultModal.classList.add('open');
+    resultBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  };
+  window.closeModal = function() {
+    resultModal.classList.remove('open');
+    resultBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    if (resultFooter) resultFooter.innerHTML = '';
+  };
+
+  /* ---- Utility ---- */
+  function validateExcelFile(file) {
+    var validTypes = ['.xlsx', '.xls'];
+    var ext = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+    if (validTypes.indexOf(ext) === -1) return { valid: false, message: '请选择 .xlsx 或 .xls 格式的文件' };
+    if (file.size > 50 * 1024 * 1024) return { valid: false, message: '文件大小不能超过 50MB' };
+    return { valid: true };
+  }
+
+  function formatFileSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  function createFileList(file) {
+    var dt = new DataTransfer();
+    dt.items.add(file);
+    return dt.files;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    var d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  /* Smooth scroll for hash links */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      var id = this.getAttribute('href');
+      if (id === '#') return;
+      var el = document.querySelector(id);
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+});
+</script>
+{% endblock %}

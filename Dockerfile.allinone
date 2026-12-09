@@ -1,0 +1,71 @@
+# ========================================
+# 拓易云对账通 一体化镜像（离线单机部署 · Alpine 版）
+# 基于 alpine:latest 手动安装 Python，纯离线构建
+# ========================================
+FROM alpine:latest
+
+LABEL maintainer="拓易云" \
+      description="拓易云对账通 - 一体化镜像（Flask + Celery + Redis · Alpine）"
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    FLASK_ENV=production \
+    APP_PORT=15002 \
+    REDIS_HOST=127.0.0.1 \
+    REDIS_PORT=6379 \
+    CELERY_BROKER_URL=redis://127.0.0.1:6379/0 \
+    CELERY_RESULT_BACKEND=redis://127.0.0.1:6379/0 \
+    REDIS_URL=redis://127.0.0.1:6379/0 \
+    WORKER_CONCURRENCY=2 \
+    TZ=Asia/Shanghai
+
+WORKDIR /app
+
+# 安装 Python 3.11 + Redis + Supervisor + 时区数据 + 编译依赖
+# 合并到一个 RUN 层减少缓存失效机会
+RUN apk add --no-cache \
+        python3 \
+        py3-pip \
+        redis \
+        supervisor \
+        curl \
+        tini \
+        tzdata \
+        gcc \
+        musl-dev \
+        python3-dev \
+        libffi-dev \
+        openssl-dev \
+    && cp /usr/share/zoneinfo/Asia/Shanghai /etc/localtime \
+    && echo "Asia/Shanghai" > /etc/timezone \
+    && rm -rf /var/cache/apk/*
+
+# 安装 Python 依赖
+COPY requirements.txt .
+RUN pip install --no-cache-dir --break-system-packages -r requirements.txt \
+    && apk del gcc musl-dev python3-dev libffi-dev openssl-dev
+
+# 复制项目源码
+COPY . .
+
+# 创建运行时目录
+RUN mkdir -p uploads outputs logs /var/log/supervisor
+
+# 配置 Supervisor（Alpine 上主配置文件为 /etc/supervisord.conf）
+COPY docker-supervisord.conf /etc/supervisor/conf.d/app.conf
+RUN mkdir -p /etc/supervisor/conf.d && \
+    printf '[include]\nfiles = /etc/supervisor/conf.d/*.conf\n' >> /etc/supervisord.conf
+
+# 配置 Redis
+RUN sed -i 's/^bind .*/bind 0.0.0.0/' /etc/redis.conf && \
+    sed -i 's/^protected-mode .*/protected-mode no/' /etc/redis.conf && \
+    sed -i 's/^appendonly .*/appendonly yes/' /etc/redis.conf
+
+# 复制入口脚本
+COPY docker-entrypoint-allinone.sh /usr/local/bin/
+RUN chmod +x /usr/local/bin/docker-entrypoint-allinone.sh
+
+EXPOSE 15002
+ENTRYPOINT ["tini", "--", "/usr/local/bin/docker-entrypoint-allinone.sh"]

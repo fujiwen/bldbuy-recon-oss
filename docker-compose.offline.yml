@@ -1,0 +1,88 @@
+# ========================================
+# 拓易云对账通 离线部署 Compose 文件
+# 使用本地镜像标签（不从 Docker Hub 拉取）
+# ========================================
+
+version: "3.8"
+
+services:
+  redis:
+    image: bldbuy-redis:latest
+    container_name: bldbuy-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - bldbuy-network
+
+  flask-app:
+    image: bldbuy-recon:latest
+    container_name: bldbuy-flask
+    restart: unless-stopped
+    ports:
+      - "15002:15002"
+    env_file:
+      - .env
+    environment:
+      - FLASK_ENV=production
+      - APP_PORT=15002
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+      - TZ=Asia/Shanghai
+    volumes:
+      - uploads_data:/app/uploads
+      - outputs_data:/app/outputs
+      - logs_data:/app/logs
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - bldbuy-network
+
+  celery-worker:
+    image: bldbuy-recon:latest
+    container_name: bldbuy-celery
+    restart: unless-stopped
+    command: ["celery"]
+    env_file:
+      - .env
+    environment:
+      - FLASK_ENV=production
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/0
+      - REDIS_URL=redis://redis:6379/0
+      - TZ=Asia/Shanghai
+    volumes:
+      - uploads_data:/app/uploads
+      - outputs_data:/app/outputs
+      - logs_data:/app/logs
+      - /etc/localtime:/etc/localtime:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - bldbuy-network
+
+volumes:
+  redis_data:
+    name: bldbuy-redis-data
+  uploads_data:
+    name: bldbuy-uploads
+  outputs_data:
+    name: bldbuy-outputs
+  logs_data:
+    name: bldbuy-logs
+
+networks:
+  bldbuy-network:
+    name: bldbuy-network
+    driver: bridge

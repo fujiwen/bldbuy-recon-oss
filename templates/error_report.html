@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}错误报告 — 拓易云对账通{% endblock %}
+
+{% block nav %}
+<div class="nav-shell" data-od-id="sub-nav">
+  <header class="nav">
+    <a href="/" class="nav-back">
+      <svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M9.5 6h-7M6 9.5L2.5 6 6 2.5"/></svg>
+      返回首页
+    </a>
+    <span class="brand" style="margin-left:4px"><span class="brand-mark"></span>拓易云对账通</span>
+  </header>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="wrap reveal" style="padding:48px 28px 80px" data-od-id="error-page">
+  <div class="shell" style="max-width:720px;margin:0 auto">
+    <div class="core" style="padding:32px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <h2 style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin:0">错误报告</h2>
+      </div>
+
+      <div class="alert alert-error">
+        <p class="alert-title" id="errorTitle">处理过程中发生错误</p>
+
+        <div id="errorContent">
+          <div class="loading-spinner">
+            <div class="spinner-large"></div>
+            <p style="margin-top:16px;color:var(--muted)">正在加载错误信息...</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px;text-align:center">
+        <a href="/" class="pill" style="text-decoration:none;display:inline-flex;padding:10px 20px;font-size:13px">
+          返回首页
+          <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var sessionId = '{{ session_id }}';
+  var errorContent = document.getElementById('errorContent');
+  var errorTitle = document.getElementById('errorTitle');
+
+  async function loadError() {
+    try {
+      // 尝试从 /api/error 获取错误详情
+      var res = await fetch('/api/error/' + sessionId);
+
+      if (res.ok) {
+        var data = await res.json();
+
+        var html = '';
+
+        // 会话 ID
+        html += '<div style="margin-bottom:16px">';
+        html += '<div style="font-size:12px;color:var(--muted);margin-bottom:4px">会话 ID</div>';
+        html += '<div style="font-family:monospace;font-size:13px;background:var(--bg-secondary);padding:8px;border-radius:6px;word-break:break-all">' + (data.session_id || sessionId) + '</div>';
+        html += '</div>';
+
+        // 错误类型
+        html += '<div style="margin-bottom:16px">';
+        html += '<div style="font-size:12px;color:var(--muted);margin-bottom:4px">错误类型</div>';
+        html += '<div style="font-size:14px;font-weight:600;color:var(--error)">' + (data.error_type || '未知错误') + '</div>';
+        html += '</div>';
+
+        // 错误信息
+        html += '<div style="margin-bottom:16px">';
+        html += '<div style="font-size:12px;color:var(--muted);margin-bottom:4px">错误信息</div>';
+        html += '<div style="font-size:14px;line-height:1.6">' + (data.error_message || '未知错误') + '</div>';
+        html += '</div>';
+
+        // 详细堆栈（可折叠）
+        if (data.traceback) {
+          html += '<details style="margin-top:20px">';
+          html += '<summary style="cursor:pointer;font-size:13px;color:var(--accent);font-weight:600">查看详细错误信息</summary>';
+          html += '<pre style="margin-top:12px;padding:12px;background:var(--bg);border-radius:6px;overflow-x:auto;font-size:11px;line-height:1.5;max-height:400px;overflow-y:auto">' + data.traceback + '</pre>';
+          html += '</details>';
+        }
+
+        errorContent.innerHTML = html;
+      } else {
+        // API 不可用，显示基本信息
+        errorContent.innerHTML = '<p style="color:var(--muted)">无法加载详细错误信息，请检查日志文件。</p>';
+      }
+    } catch (err) {
+      console.error('加载错误信息失败:', err);
+      errorContent.innerHTML = '<p style="color:var(--muted)">加载错误信息失败，请检查日志文件。</p>';
+    }
+  }
+
+  loadError();
+});
+</script>
+{% endblock %}

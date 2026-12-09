@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拓易云对账通 v2.0 — 设计系统规范</title>
+<style>
+/* ================================================================
+   拓易云对账通 v2.0 Design System — 简洁轻盈风格
+   Design Language: Apple-inspired · Generous Whitespace · Soft Depth
+   ================================================================ */
+
+/* ---- 1. Design Tokens · Light Theme ---- */
+:root, [data-theme="light"] {
+  /* Brand Accent — softened from IKB #002FA7 to a calmer system blue */
+  --accent:           #0071E3;
+  --accent-hover:    #0077ED;
+  --accent-active:   #0066CC;
+  --accent-soft:     rgba(0, 113, 227, 0.08);
+  --accent-glow:     rgba(0, 113, 227, 0.16);
+
+  /* Neutral Foundation — Apple's signature warm-neutral grays */
+  --white:           #FFFFFF;
+  --gray-50:        #FBFBFD;
+  --gray-100:       #F5F5F7;
+  --gray-200:       #E8E8ED;
+  --gray-300:       #D2D2D7;
+  --gray-400:       #AEAEB2;
+  --gray-500:       #86868B;
+  --gray-600:       #6E6E73;
+  --gray-700:       #48484A;
+  --gray-800:       #3A3A3C;
+  --gray-900:       #1D1D1F;
+  --black:          #000000;
+
+  /* Semantic */
+  --success:        #34C759;
+  --success-soft:   rgba(52, 199, 89, 0.10);
+  --success-text:   #248A3D;
+  --warning:        #FF9500;
+  --warning-soft:   rgba(255, 149, 0, 0.10);
+  --warning-text:   #C77C00;
+  --error:          #FF3B30;
+  --error-soft:     rgba(255, 59, 48, 0.10);
+  --error-text:     #D70015;
+  --info:           #5AC8FA;
+  --info-soft:      rgba(90, 200, 250, 0.10);
+
+  /* Surface aliases */
+  --bg-canvas:      var(--gray-50);
+  --bg-surface:     var(--white);
+  --bg-sunken:      var(--gray-100);
+  --bg-raised:      var(--white);
+  --bg-overlay:     rgba(255, 255, 255, 0.72);
+
+  /* Text aliases */
+  --text-1:         var(--gray-900);   /* primary */
+  --text-2:         var(--gray-600);   /* secondary */
+  --text-3:         var(--gray-500);   /* tertiary */
+  --text-4:         var(--gray-400);   /* placeholder */
+  --text-inverse:   var(--white);
+  --text-accent:    var(--accent);
+
+  /* Border aliases */
+  --border-1:       var(--gray-200);   /* subtle */
+  --border-2:       var(--gray-300);   /* default */
+  --border-3:       var(--gray-400);   /* strong */
+  --border-focus:   var(--accent);
+
+  /* Radius — soft, generous */
+  --r-xs:   6px;
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   20px;
+  --r-2xl:  28px;
+  --r-full: 9999px;
+
+  /* Shadow — barely-there, soft depth */
+  --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-lg:  0 8px 28px rgba(0, 0, 0, 0.08);
+  --shadow-xl:  0 12px 40px rgba(0, 0, 0, 0.10);
+  --shadow-focus: 0 0 0 4px var(--accent-glow);
+
+  /* Spacing — 4pt grid */
+  --s-0:  0;
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-5:  20px;
+  --s-6:  24px;
+  --s-8:  32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-32: 128px;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "Menlo", "Monaco", "Consolas", "JetBrains Mono", monospace;
+
+  --fs-caption: 0.8125rem;   /* 13px */
+  --fs-body:    1rem;        /* 16px */
+  --fs-body-lg: 1.0625rem;  /* 17px */
+  --fs-lg:      1.25rem;     /* 20px */
+  --fs-xl:      1.5rem;      /* 24px */
+  --fs-2xl:     2rem;        /* 32px */
+  --fs-3xl:     2.5rem;      /* 40px */
+  --fs-4xl:     3rem;        /* 48px */
+  --fs-display: clamp(2.75rem, 5vw, 3.5rem); /* 44-56px */
+
+  --lh-tight:   1.1;
+  --lh-snug:    1.25;
+  --lh-normal:  1.45;
+  --lh-relaxed: 1.6;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  --tracking-tight:  -0.022em;
+  --tracking-snug:   -0.01em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.02em;
+
+  /* Motion — spring-like easing */
+  --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0);
+  --d-fast:   150ms;
+  --d-normal: 250ms;
+  --d-slow:   400ms;
+
+  /* Layout */
+  --max-w:       1040px;
+  --max-w-wide:  1200px;
+  --max-w-read:  680px;
+}
+
+/* ---- 2. Design Tokens · Dark Theme ---- */
+[data-theme="dark"] {
+  --accent:          #0A84FF;
+  --accent-hover:   #409CFF;
+  --accent-active:  #0060DF;
+  --accent-soft:    rgba(10, 132, 255, 0.12);
+  --accent-glow:    rgba(10, 132, 255, 0.24);
+
+  --white:          #000000;
+  --gray-50:        #1C1C1E;
+  --gray-100:       #2C2C2E;
+  --gray-200:       #3A3A3C;
+  --gray-300:       #48484A;
+  --gray-400:       #636366;
+  --gray-500:       #8E8E93;
+  --gray-600:       #AEAEB2;
+  --gray-700:       #C7C7CC;
+  --gray-800:       #D1D1D6;
+  --gray-900:       #F2F2F7;
+  --black:          #FFFFFF;
+
+  --success:        #30D158;
+  --success-text:   #30D158;
+  --warning:        #FFD60A;
+  --warning-text:   #FFD60A;
+  --error:          #FF453A;
+  --error-text:     #FF453A;
+
+  --bg-canvas:      #000000;
+  --bg-surface:     #1C1C1E;
+  --bg-sunken:      #2C2C2E;
+  --bg-raised:      #1C1C1E;
+  --bg-overlay:     rgba(28, 28, 30, 0.72);
+
+  --text-1:         var(--gray-900);
+  --text-2:         var(--gray-600);
+  --text-3:         var(--gray-500);
+  --text-4:         var(--gray-400);
+
+  --border-1:       var(--gray-200);
+  --border-2:       var(--gray-300);
+  --border-3:       var(--gray-400);
+
+  --shadow-xs:  0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg:  0 8px 28px rgba(0, 0, 0, 0.5);
+  --shadow-xl:  0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- 3. Reset & Base ---- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  color: var(--text-1);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--d-normal) var(--ease-standard), color var(--d-normal) var(--ease-standard);
+}
+a { color: var(--text-accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, svg { display: block; max-width: 100%; }
+::selection { background: var(--accent); color: var(--white); }
+
+/* ---- 4. Layout Helpers ---- */
+.container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 var(--s-6); }
+.container-wide { max-width: var(--max-w-wide); }
+.section { padding: var(--s-20) 0; }
+.section-tight { padding: var(--s-12) 0; }
+
+/* ---- 5. Navbar (Frosted Glass) ---- */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg-overlay);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--border-1);
+}
+.navbar-inner {
+  max-width: var(--max-w-wide); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 0 var(--s-6);
+}
+.navbar-brand {
+  display: flex; align-items: center; gap: var(--s-2);
+  font-size: var(--fs-body-lg); font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-tight); color: var(--text-1);
+}
+.navbar-brand svg { width: 28px; height: 28px; color: var(--accent); }
+.navbar-nav { display: flex; align-items: center; gap: var(--s-2); }
+.nav-link {
+  font-size: var(--fs-body); font-weight: var(--fw-medium);
+  color: var(--text-2); padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm); transition: all var(--d-fast) var(--ease-standard);
+}
+.nav-link:hover { color: var(--text-1); background: var(--bg-sunken); text-decoration: none; }
+.nav-link.active { color: var(--accent); }
+.theme-btn {
+  width: 36px; height: 36px; border: none; border-radius: var(--r-full);
+  background: var(--bg-sunken); color: var(--text-2); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all var(--d-fast) var(--ease-standard);
+}
+.theme-btn:hover { background: var(--border-2); color: var(--text-1); }
+.theme-btn svg { width: 18px; height: 18px; }
+
+/* ---- 6. Buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  font-family: inherit; font-size: var(--fs-body); font-weight: var(--fw-medium);
+  line-height: 1; padding: 12px 24px; border: none; cursor: pointer;
+  border-radius: var(--r-full); text-decoration: none; white-space: nowrap;
+  transition: all var(--d-normal) var(--ease-standard); user-select: none;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+.btn-primary { background: var(--accent); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); text-decoration: none; }
+.btn-primary:active:not(:disabled) { background: var(--accent-active); transform: translateY(0); }
+
+.btn-secondary { background: var(--bg-sunken); color: var(--text-1); }
+.btn-secondary:hover:not(:disabled) { background: var(--border-1); text-decoration: none; }
+
+.btn-ghost { background: transparent; color: var(--text-1); border: 1px solid var(--border-2); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-sunken); border-color: var(--border-3); text-decoration: none; }
+
+.btn-danger { background: var(--error); color: var(--white); }
+.btn-danger:hover:not(:disabled) { background: #E0352B; text-decoration: none; }
+
+.btn-sm { font-size: var(--fs-caption); padding: 8px 16px; }
+.btn-lg { font-size: var(--fs-body-lg); padding: 14px 32px; }
+.btn-block { display: flex; width: 100%; }
+
+/* ---- 7. Form Elements ---- */
+.field-group { margin-bottom: var(--s-5); }
+.field-label {
+  display: block; font-size: var(--fs-body); font-weight: var(--fw-medium);
+  color: var(--text-1); margin-bottom: var(--s-2);
+}
+.field-label .req { color: var(--error); margin-left: 2px; }
+.field-hint { font-size: var(--fs-caption); color: var(--text-3); margin-top: var(--s-1); }
+.field-error { font-size: var(--fs-caption); color: var(--error-text); margin-top: var(--s-1); }
+
+.input, .textarea, .select {
+  width: 100%; font-family: inherit; font-size: var(--fs-body);
+  padding: 12px 16px; background: var(--bg-surface);
+  border: 1px solid var(--border-2); border-radius: var(--r-md);
+  color: var(--text-1); transition: all var(--d-fast) var(--ease-standard);
+}
+.input::placeholder, .textarea::placeholder { color: var(--text-4); }
+.input:hover, .textarea:hover, .select:hover { border-color: var(--border-3); }
+.input:focus, .textarea:focus, .select:focus {
+  outline: none; border-color: var(--accent); box-shadow: var(--shadow-focus);
+}
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+.input.error { border-color: var(--error); }
+
+/* Checkbox & Radio */
+.check-card {
+  display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4);
+  border: 1px solid var(--border-2); border-radius: var(--r-md); cursor: pointer;
+  transition: all var(--d-fast) var(--ease-standard);
+}
+.check-card:hover { border-color: var(--border-3); background: var(--bg-sunken); }
+.check-card.checked { border-color: var(--accent); background: var(--accent-soft); }
+.check-card input { accent-color: var(--accent); width: 20px; height: 20px; }
+.check-card-body { flex: 1; }
+.check-card-title { font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--text-1); }
+.check-card-desc { font-size: var(--fs-caption); color: var(--text-3); margin-top: 2px; }
+
+/* Radio cards */
+.radio-card {
+  display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4);
+  border: 1.5px solid var(--border-2); border-radius: var(--r-lg); cursor: pointer;
+  transition: all var(--d-fast) var(--ease-standard); position: relative;
+}
+.radio-card:hover { border-color: var(--border-3); }
+.radio-card.selected { border-color: var(--accent); background: var(--accent-soft); }
+.radio-card.selected::after {
+  content: ''; position: absolute; top: var(--s-3); right: var(--s-3);
+  width: 20px; height: 20px; border-radius: var(--r-full);
+  background: var(--accent); border: 3px solid var(--bg-surface);
+}
+.radio-card svg { width: 32px; height: 32px; color: var(--accent); }
+.radio-card-title { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.radio-card-desc { font-size: var(--fs-caption); color: var(--text-3); }
+
+/* ---- 8. Cards ---- */
+.card {
+  background: var(--bg-surface); border: 1px solid var(--border-1);
+  border-radius: var(--r-lg); padding: var(--s-6);
+  transition: all var(--d-normal) var(--ease-standard);
+}
+.card-hover:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--border-2); }
+
+.kpi-card {
+  background: var(--bg-surface); border: 1px solid var(--border-1);
+  border-radius: var(--r-lg); padding: var(--s-5);
+}
+.kpi-label { font-size: var(--fs-caption); font-weight: var(--fw-medium); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-value { font-size: var(--fs-2xl); font-weight: var(--fw-bold); color: var(--text-1); margin-top: var(--s-1); letter-spacing: var(--tracking-tight); }
+
+/* ---- 9. Upload Zone ---- */
+.upload-zone {
+  border: 2px dashed var(--border-2); border-radius: var(--r-xl);
+  padding: var(--s-12) var(--s-6); text-align: center; cursor: pointer;
+  transition: all var(--d-normal) var(--ease-standard); background: var(--bg-surface);
+}
+.upload-zone:hover { border-color: var(--accent); background: var(--accent-soft); }
+.upload-zone.dragover { border-color: var(--accent); background: var(--accent-soft); transform: scale(1.01); }
+.upload-zone svg { width: 48px; height: 48px; color: var(--accent); margin: 0 auto var(--s-3); }
+.upload-zone-text { font-size: var(--fs-body-lg); font-weight: var(--fw-medium); color: var(--text-1); }
+.upload-zone-hint { font-size: var(--fs-caption); color: var(--text-3); margin-top: var(--s-1); }
+
+/* ---- 10. Progress ---- */
+.progress { height: 6px; background: var(--bg-sunken); border-radius: var(--r-full); overflow: hidden; }
+.progress-fill {
+  height: 100%; background: var(--accent); border-radius: var(--r-full);
+  transition: width var(--d-slow) var(--ease-decelerate);
+}
+.progress-fill.success { background: var(--success); }
+.progress-fill.error { background: var(--error); }
+
+/* ---- 11. Alerts ---- */
+.alert { padding: var(--s-4) var(--s-5); border-radius: var(--r-md); display: flex; gap: var(--s-3); align-items: flex-start; }
+.alert svg { width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+.alert-title { font-weight: var(--fw-semibold); font-size: var(--fs-body); }
+.alert-text { font-size: var(--fs-body); color: var(--text-2); margin-top: 2px; }
+.alert-success { background: var(--success-soft); color: var(--success-text); }
+.alert-warning { background: var(--warning-soft); color: var(--warning-text); }
+.alert-error { background: var(--error-soft); color: var(--error-text); }
+.alert-info { background: var(--info-soft); color: #0A84FF; }
+
+/* ---- 12. Badges & Tags ---- */
+.badge {
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  font-size: var(--fs-caption); font-weight: var(--fw-medium);
+  padding: 3px 10px; border-radius: var(--r-full);
+}
+.badge-default { background: var(--bg-sunken); color: var(--text-2); }
+.badge-accent { background: var(--accent-soft); color: var(--accent); }
+.badge-success { background: var(--success-soft); color: var(--success-text); }
+.badge-warning { background: var(--warning-soft); color: var(--warning-text); }
+.badge-error { background: var(--error-soft); color: var(--error-text); }
+
+/* ---- 13. Modal ---- */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  z-index: 200; opacity: 0; pointer-events: none; transition: opacity var(--d-normal) var(--ease-standard);
+}
+.modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -48%);
+  z-index: 201; width: 92%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+  background: var(--bg-surface); border-radius: var(--r-2xl);
+  box-shadow: var(--shadow-xl); opacity: 0; pointer-events: none;
+  transition: all var(--d-slow) var(--ease-decelerate);
+}
+.modal.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: var(--s-6) var(--s-6) var(--s-4); }
+.modal-title { font-size: var(--fs-xl); font-weight: var(--fw-semibold); letter-spacing: var(--tracking-tight); }
+.modal-close {
+  width: 32px; height: 32px; border: none; border-radius: var(--r-full);
+  background: var(--bg-sunken); color: var(--text-2); cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; transition: all var(--d-fast) var(--ease-standard);
+}
+.modal-close:hover { background: var(--border-2); color: var(--text-1); }
+.modal-body { padding: 0 var(--s-6) var(--s-6); }
+.modal-footer { display: flex; gap: var(--s-3); padding: var(--s-4) var(--s-6) var(--s-6); }
+
+/* ---- 14. Spinner ---- */
+.spinner {
+  width: 20px; height: 20px; border: 2px solid var(--border-2);
+  border-top-color: var(--accent); border-radius: var(--r-full);
+  animation: spin 0.7s linear infinite;
+}
+.spinner-lg { width: 40px; height: 40px; border-width: 3px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---- 15. Toast ---- */
+.toast {
+  position: fixed; bottom: var(--s-8); left: 50%; transform: translateX(-50%) translateY(80px);
+  z-index: 300; padding: var(--s-3) var(--s-5); border-radius: var(--r-full);
+  font-size: var(--fs-body); font-weight: var(--fw-medium);
+  background: var(--gray-900); color: var(--white); box-shadow: var(--shadow-lg);
+  opacity: 0; transition: all var(--d-slow) var(--ease-decelerate); pointer-events: none;
+}
+[data-theme="dark"] .toast { background: var(--gray-100); color: var(--black); }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---- 16. Doc Page Styles ---- */
+.doc-hero { padding: var(--s-20) 0 var(--s-12); text-align: center; }
+.doc-hero h1 { font-size: var(--fs-display); font-weight: var(--fw-bold); letter-spacing: var(--tracking-tight); line-height: var(--lh-tight); }
+.doc-hero p { font-size: var(--fs-lg); color: var(--text-2); margin-top: var(--s-4); max-width: 560px; margin-left: auto; margin-right: auto; }
+.doc-section { padding: var(--s-12) 0; border-top: 1px solid var(--border-1); }
+.doc-section-title { font-size: var(--fs-2xl); font-weight: var(--fw-bold); letter-spacing: var(--tracking-tight); margin-bottom: var(--s-2); }
+.doc-section-sub { font-size: var(--fs-body); color: var(--text-2); margin-bottom: var(--s-8); }
+.doc-sub-title { font-size: var(--fs-lg); font-weight: var(--fw-semibold); margin: var(--s-8) 0 var(--s-4); letter-spacing: var(--tracking-tight); }
+
+.swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-3); }
+.swatch { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--border-1); }
+.swatch-color { height: 80px; }
+.swatch-info { padding: var(--s-3); }
+.swatch-name { font-size: var(--fs-caption); font-weight: var(--fw-medium); }
+.swatch-hex { font-size: var(--fs-caption); color: var(--text-3); font-family: var(--font-mono); }
+
+.type-row { display: flex; align-items: baseline; gap: var(--s-6); padding: var(--s-4) 0; border-bottom: 1px solid var(--border-1); }
+.type-row:last-child { border-bottom: none; }
+.type-label { width: 120px; flex-shrink: 0; font-size: var(--fs-caption); color: var(--text-3); font-family: var(--font-mono); }
+.type-sample { flex: 1; }
+
+.space-bar { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-2); }
+.space-block { background: var(--accent-soft); border: 1px solid var(--accent); height: 32px; border-radius: var(--r-xs); }
+.space-label { font-family: var(--font-mono); font-size: var(--fs-caption); color: var(--text-3); }
+
+.demo-grid { display: grid; gap: var(--s-4); }
+.demo-row { display: flex; gap: var(--s-3); flex-wrap: wrap; align-items: center; }
+.code-block {
+  background: var(--bg-sunken); border-radius: var(--r-md); padding: var(--s-4);
+  font-family: var(--font-mono); font-size: var(--fs-caption); line-height: var(--lh-relaxed);
+  overflow-x: auto; white-space: pre; color: var(--text-2);
+}
+
+@media (max-width: 768px) {
+  .navbar-nav .nav-link:not(.active) { display: none; }
+  .swatch-grid { grid-template-columns: repeat(2, 1fr); }
+  .type-row { flex-direction: column; gap: var(--s-1); }
+  .type-label { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="navbar-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+      <span>拓易云对账通</span>
+    </a>
+    <div class="navbar-nav">
+      <a class="nav-link active" href="#tokens">设计 Token</a>
+      <a class="nav-link" href="#components">组件库</a>
+      <a class="nav-link" href="#patterns">交互模式</a>
+      <button class="theme-btn" id="themeToggle" aria-label="切换主题">
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- Hero -->
+<section class="doc-hero">
+  <span class="badge badge-accent">v2.0 设计系统</span>
+  <h1 style="margin-top:var(--s-4)">简洁轻盈 · 设计系统</h1>
+  <p>拓易云对账通全新视觉语言。大留白、柔和质感、克制配色，注重呼吸感与阅读舒适度。所有组件遵循 WCAG AA 无障碍标准。</p>
+</section>
+
+<!-- 1. Design Tokens -->
+<section class="doc-section" id="tokens">
+  <h2 class="doc-section-title">设计 Token</h2>
+  <p class="doc-section-sub">系统底层变量，定义色彩、字体、间距、圆角、阴影与动效。明暗双主题完整覆盖。</p>
+
+  <h3 class="doc-sub-title">色彩系统</h3>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:var(--accent)"></div><div class="swatch-info"><div class="swatch-name">Accent / 主强调</div><div class="swatch-hex">#0071E3</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--gray-50)"></div><div class="swatch-info"><div class="swatch-name">Canvas / 画布</div><div class="swatch-hex">#FBFBFD</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--gray-100)"></div><div class="swatch-info"><div class="swatch-name">Sunken / 下沉</div><div class="swatch-hex">#F5F5F7</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--gray-300)"></div><div class="swatch-info"><div class="swatch-name">Border / 分割</div><div class="swatch-hex">#D2D2D7</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--gray-500)"></div><div class="swatch-info"><div class="swatch-name">Tertiary / 三级文字</div><div class="swatch-hex">#86868B</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--gray-600)"></div><div class="swatch-info"><div class="swatch-name">Secondary / 二级文字</div><div class="swatch-hex">#6E6E73</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--gray-900)"></div><div class="swatch-info"><div class="swatch-name">Primary / 主文字</div><div class="swatch-hex">#1D1D1F</div></div></div>
+  </div>
+
+  <h3 class="doc-sub-title" style="margin-top:var(--s-8)">语义色</h3>
+  <div class="swatch-grid">
+    <div class="swatch"><div class="swatch-color" style="background:var(--success)"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#34C759</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--warning)"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#FF9500</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--error)"></div><div class="swatch-info"><div class="swatch-name">Error</div><div class="swatch-hex">#FF3B30</div></div></div>
+    <div class="swatch"><div class="swatch-color" style="background:var(--info)"></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#5AC8FA</div></div></div>
+  </div>
+
+  <h3 class="doc-sub-title" style="margin-top:var(--s-8)">字体阶梯</h3>
+  <div style="background:var(--bg-surface);border:1px solid var(--border-1);border-radius:var(--r-lg);padding:var(--s-6)">
+    <div class="type-row"><span class="type-label">display / 44px</span><span class="type-sample" style="font-size:var(--fs-display);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight);line-height:var(--lh-tight)">几分钟搞定对账</span></div>
+    <div class="type-row"><span class="type-label">4xl / 48px</span><span class="type-sample" style="font-size:var(--fs-4xl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight)">标题 H1</span></div>
+    <div class="type-row"><span class="type-label">2xl / 32px</span><span class="type-sample" style="font-size:var(--fs-2xl);font-weight:var(--fw-bold);letter-spacing:var(--tracking-tight)">章节标题 H2</span></div>
+    <div class="type-row"><span class="type-label">xl / 24px</span><span class="type-sample" style="font-size:var(--fs-xl);font-weight:var(--fw-semibold)">小节标题 H3</span></div>
+    <div class="type-row"><span class="type-label">body-lg / 17px</span><span class="type-sample" style="font-size:var(--fs-body-lg)">正文（大）— 收货明细自动化处理</span></div>
+    <div class="type-row"><span class="type-label">body / 16px</span><span class="type-sample" style="font-size:var(--fs-body)">正文 — 按供应商自动分组统计</span></div>
+    <div class="type-row"><span class="type-label">caption / 13px</span><span class="type-sample" style="font-size:var(--fs-caption);color:var(--text-3)">辅助说明文字</span></div>
+  </div>
+
+  <h3 class="doc-sub-title" style="margin-top:var(--s-8)">间距系统（4pt 网格）</h3>
+  <div class="code-block">--s-1: 4px &nbsp; --s-2: 8px &nbsp; --s-3: 12px &nbsp; --s-4: 16px
+--s-5: 20px &nbsp; --s-6: 24px &nbsp; --s-8: 32px &nbsp; --s-10: 40px
+--s-12: 48px &nbsp; --s-16: 64px &nbsp; --s-20: 80px &nbsp; --s-24: 96px</div>
+  <div style="margin-top:var(--s-4)">
+    <div class="space-bar"><div class="space-block" style="width:4px"></div><span class="space-label">s-1 · 4px</span></div>
+    <div class="space-bar"><div class="space-block" style="width:8px"></div><span class="space-label">s-2 · 8px</span></div>
+    <div class="space-bar"><div class="space-block" style="width:16px"></div><span class="space-label">s-4 · 16px</span></div>
+    <div class="space-bar"><div class="space-block" style="width:24px"></div><span class="space-label">s-6 · 24px</span></div>
+    <div class="space-bar"><div class="space-block" style="width:32px"></div><span class="space-label">s-8 · 32px</span></div>
+    <div class="space-bar"><div class="space-block" style="width:48px"></div><span class="space-label">s-12 · 48px</span></div>
+    <div class="space-bar"><div class="space-block" style="width:64px"></div><span class="space-label">s-16 · 64px</span></div>
+  </div>
+
+  <h3 class="doc-sub-title" style="margin-top:var(--s-8)">圆角 &amp; 阴影</h3>
+  <div class="demo-row">
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">xs 6</div>
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">sm 8</div>
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">md 12</div>
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">lg 16</div>
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">xl 20</div>
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-2xl);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">2xl 28</div>
+    <div style="width:64px;height:64px;background:var(--bg-sunken);border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">full</div>
+  </div>
+  <div class="demo-row" style="margin-top:var(--s-4)">
+    <div style="width:120px;height:64px;background:var(--bg-surface);border-radius:var(--r-md);box-shadow:var(--shadow-xs);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">shadow-xs</div>
+    <div style="width:120px;height:64px;background:var(--bg-surface);border-radius:var(--r-md);box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">shadow-sm</div>
+    <div style="width:120px;height:64px;background:var(--bg-surface);border-radius:var(--r-md);box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">shadow-md</div>
+    <div style="width:120px;height:64px;background:var(--bg-surface);border-radius:var(--r-md);box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;font-size:var(--fs-caption);color:var(--text-3)">shadow-lg</div>
+  </div>
+</section>
+
+<!-- 2. Components -->
+<section class="doc-section" id="components">
+  <h2 class="doc-section-title">组件库</h2>
+  <p class="doc-section-sub">基础组件与组合模式，覆盖按钮、表单、卡片、反馈、弹窗等核心交互场景。</p>
+
+  <h3 class="doc-sub-title">按钮</h3>
+  <div class="demo-grid">
+    <div class="demo-row">
+      <button class="btn btn-primary btn-sm">小按钮</button>
+      <button class="btn btn-primary">主要按钮</button>
+      <button class="btn btn-primary btn-lg">大按钮</button>
+      <button class="btn btn-secondary">次要按钮</button>
+      <button class="btn btn-ghost">幽灵按钮</button>
+      <button class="btn btn-danger">危险按钮</button>
+      <button class="btn btn-primary" disabled>禁用</button>
+    </div>
+    <div class="demo-row">
+      <button class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        带图标
+      </button>
+      <button class="btn btn-secondary">
+        <span class="spinner" style="width:16px;height:16px;border-width:2px"></span>
+        加载中
+      </button>
+    </div>
+  </div>
+
+  <h3 class="doc-sub-title">表单元素</h3>
+  <div style="max-width:480px">
+    <div class="field-group">
+      <label class="field-label">酒店名称 <span class="req">*</span></label>
+      <input type="text" class="input" placeholder="请输入酒店名称">
+      <p class="field-hint">将出现在对账单抬头</p>
+    </div>
+    <div class="field-group">
+      <label class="field-label">电子邮箱</label>
+      <input type="email" class="input error" placeholder="error@">
+      <p class="field-error">请输入有效的邮箱地址</p>
+    </div>
+    <div class="field-group">
+      <label class="field-label">财务联系人</label>
+      <input type="text" class="input" placeholder="联系人及电话" disabled>
+    </div>
+    <div class="field-group">
+      <label class="field-label">输出方式</label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)">
+        <label class="radio-card selected" onclick="selectRadioCard(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2"/></svg>
+          <span class="radio-card-title">按供应商</span>
+          <span class="radio-card-desc">单一供应商输出</span>
+        </label>
+        <label class="radio-card" onclick="selectRadioCard(this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4"/></svg>
+          <span class="radio-card-title">按供应商 + 税率</span>
+          <span class="radio-card-desc">分税率输出</span>
+        </label>
+      </div>
+    </div>
+    <div class="field-group">
+      <label class="check-card checked" onclick="toggleCheckCard(this)">
+        <input type="checkbox" checked>
+        <div class="check-card-body">
+          <div class="check-card-title">生成对账确认函</div>
+          <div class="check-card-desc">为每个供应商自动生成确认函</div>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <h3 class="doc-sub-title">卡片 &amp; KPI</h3>
+  <div class="demo-row">
+    <div class="kpi-card" style="min-width:160px">
+      <div class="kpi-label">供应商</div>
+      <div class="kpi-value">28</div>
+    </div>
+    <div class="kpi-card" style="min-width:160px">
+      <div class="kpi-label">总记录数</div>
+      <div class="kpi-value">1,247</div>
+    </div>
+    <div class="kpi-card" style="min-width:160px">
+      <div class="kpi-label">对账周期</div>
+      <div class="kpi-value" style="font-size:var(--fs-lg)">06.01 - 06.30</div>
+    </div>
+  </div>
+
+  <h3 class="doc-sub-title">上传区域</h3>
+  <div class="upload-zone" style="max-width:480px" onclick="this.classList.toggle('dragover')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+    <p class="upload-zone-text">点击或拖拽 Excel 文件到此处</p>
+    <p class="upload-zone-hint">支持 .xlsx .xls 格式，最大 50MB</p>
+  </div>
+
+  <h3 class="doc-sub-title">进度条</h3>
+  <div style="max-width:480px">
+    <div class="progress"><div class="progress-fill" style="width:65%"></div></div>
+    <div class="progress" style="margin-top:var(--s-3)"><div class="progress-fill success" style="width:100%"></div></div>
+    <div class="progress" style="margin-top:var(--s-3)"><div class="progress-fill error" style="width:45%"></div></div>
+  </div>
+
+  <h3 class="doc-sub-title">提示 / Alert</h3>
+  <div class="demo-grid">
+    <div class="alert alert-success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div><div class="alert-title">处理成功</div><div class="alert-text">共生成 28 个文件，5 分钟后自动删除。</div></div>
+    </div>
+    <div class="alert alert-error">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div><div class="alert-title">处理失败</div><div class="alert-text">Excel 格式不正确，缺少必要列。</div></div>
+    </div>
+    <div class="alert alert-warning">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      <div><div class="alert-title">注意</div><div class="alert-text">文件包含退货记录，已单独标记。</div></div>
+    </div>
+  </div>
+
+  <h3 class="doc-sub-title">徽章 Badge</h3>
+  <div class="demo-row">
+    <span class="badge badge-default">默认</span>
+    <span class="badge badge-accent">主要</span>
+    <span class="badge badge-success">成功</span>
+    <span class="badge badge-warning">警告</span>
+    <span class="badge badge-error">错误</span>
+  </div>
+
+  <h3 class="doc-sub-title">弹窗 Modal</h3>
+  <button class="btn btn-primary" onclick="openDemoModal()">打开演示弹窗</button>
+</section>
+
+<!-- 3. Patterns -->
+<section class="doc-section" id="patterns">
+  <h2 class="doc-section-title">交互模式 &amp; 规范</h2>
+  <p class="doc-section-sub">统一的交互约定与响应式策略。</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s-4)">
+    <div class="card card-hover">
+      <span class="badge badge-accent">响应式</span>
+      <h4 style="margin-top:var(--s-3);font-size:var(--fs-lg);font-weight:var(--fw-semibold)">断点策略</h4>
+      <p style="color:var(--text-2);font-size:var(--fs-body);margin-top:var(--s-2)">移动优先：375px 基准设计 → 768px 平板 → 1024px 桌面 → 1280px 大屏。组件在各断点保持可用性。</p>
+    </div>
+    <div class="card card-hover">
+      <span class="badge badge-success">无障碍</span>
+      <h4 style="margin-top:var(--s-3);font-size:var(--fs-lg);font-weight:var(--fw-semibold)">WCAG AA</h4>
+      <p style="color:var(--text-2);font-size:var(--fs-body);margin-top:var(--s-2)">正文对比度 ≥ 4.5:1，大文字 ≥ 3:1。触摸目标 ≥ 44px。完整键盘导航与 focus 可见态。</p>
+    </div>
+    <div class="card card-hover">
+      <span class="badge badge-warning">动效</span>
+      <h4 style="margin-top:var(--s-3);font-size:var(--fs-lg);font-weight:var(--fw-semibold)">微交互</h4>
+      <p style="color:var(--text-2);font-size:var(--fs-body);margin-top:var(--s-2)">统一缓动 cubic-bezier(0.16,1,0.3,1)。悬停上浮 1px，按下归位。尊重 prefers-reduced-motion。</p>
+    </div>
+    <div class="card card-hover">
+      <span class="badge badge-default">主题</span>
+      <h4 style="margin-top:var(--s-3);font-size:var(--fs-lg);font-weight:var(--fw-semibold)">明暗双主题</h4>
+      <p style="color:var(--text-2);font-size:var(--fs-body);margin-top:var(--s-2)">通过 data-theme 属性切换，所有 Token 自动映射。暗色模式采用纯黑 #000 背景节省 OLED 电量。</p>
+    </div>
+  </div>
+
+  <h3 class="doc-sub-title" style="margin-top:var(--s-8)">组件状态规范</h3>
+  <div class="code-block">Default  → 默认态，1px border-2
+Hover    → border-3 + bg-sunken，过渡 150ms
+Focus    → border-accent + 4px glow ring
+Active   → translateY(1px)，色彩加深
+Disabled → opacity 0.4，cursor not-allowed
+Loading  → spinner 替换文字，禁用交互
+Error    → border-error + 红色提示文案</div>
+</section>
+
+<footer style="padding:var(--s-12) 0;text-align:center;border-top:1px solid var(--border-1)">
+  <p style="color:var(--text-3);font-size:var(--fs-caption)">拓易云对账通 v2.0 设计系统 · 简洁轻盈风格 · UI Designer 出品</p>
+</footer>
+
+</main>
+
+<!-- Demo Modal -->
+<div class="modal-backdrop" id="demoBackdrop" onclick="closeDemoModal()"></div>
+<div class="modal" id="demoModal">
+  <div class="modal-header">
+    <h3 class="modal-title">处理结果</h3>
+    <button class="modal-close" onclick="closeDemoModal()">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-success" style="margin-bottom:var(--s-4)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <div><div class="alert-title">处理成功</div><div class="alert-text">共生成 28 个文件</div></div>
+    </div>
+    <p style="color:var(--text-2)">弹窗采用毛玻璃背景遮罩，弹簧缓动入场。最大宽度 560px，居中对齐，圆角 28px。</p>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-ghost" onclick="closeDemoModal()">取消</button>
+    <button class="btn btn-primary" style="flex:1">下载 ZIP</button>
+  </div>
+</div>
+
+<script>
+/* Theme toggle */
+const root = document.documentElement;
+const iconMoon = document.getElementById('iconMoon');
+const iconSun = document.getElementById('iconSun');
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  iconMoon.style.display = isDark ? 'block' : 'none';
+  iconSun.style.display = isDark ? 'none' : 'block';
+});
+
+/* Radio card */
+function selectRadioCard(el) {
+  el.parentElement.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+/* Check card */
+function toggleCheckCard(el) {
+  const cb = el.querySelector('input');
+  setTimeout(() => {
+    el.classList.toggle('checked', cb.checked);
+  }, 10);
+}
+
+/* Demo modal */
+function openDemoModal() {
+  document.getElementById('demoModal').classList.add('open');
+  document.getElementById('demoBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDemoModal() {
+  document.getElementById('demoModal').classList.remove('open');
+  document.getElementById('demoBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDemoModal(); });
+</script>
+</body>
+</html>

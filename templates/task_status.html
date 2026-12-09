@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block title %}任务状态 — 拓易云对账通{% endblock %}
+
+{% block nav %}
+<div class="nav-shell" data-od-id="sub-nav">
+  <header class="nav">
+    <a href="/" class="nav-back">
+      <svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M9.5 6h-7M6 9.5L2.5 6 6 2.5"/></svg>
+      返回首页
+    </a>
+    <span class="brand" style="margin-left:4px"><span class="brand-mark"></span>拓易云对账通</span>
+  </header>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="wrap reveal" style="padding:48px 28px 80px" data-od-id="status-page">
+  <div class="shell" style="max-width:720px;margin:0 auto">
+    <div class="core" style="padding:32px">
+      <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <h2 style="font-size:20px;font-weight:700;letter-spacing:-0.02em;margin:0">任务状态</h2>
+      </div>
+
+      <!-- 进度条 -->
+      <div style="width:100%;max-width:500px;margin:0 auto 24px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span id="progressPercent" style="font-size:13px;color:var(--muted)">0%</span>
+          <span id="progressStatus" style="font-size:13px;color:var(--muted)">准备中...</span>
+        </div>
+        <div class="progress-bar" style="height:8px">
+          <div id="progressBar" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- 步骤指示器 -->
+      <div id="stepsContainer" style="margin-bottom:24px">
+        <!-- 步骤将通过 JavaScript 动态生成 -->
+      </div>
+
+      <!-- 日志面板 -->
+      <div style="margin-bottom:24px">
+        <details class="details-panel">
+          <summary class="details-summary" style="cursor:pointer;padding:12px;background:var(--bg-secondary);border-radius:8px;font-size:14px;font-weight:600">
+            📋 处理日志
+          </summary>
+          <div id="logContainer" style="margin-top:12px;max-height:300px;overflow-y:auto;background:var(--bg-secondary);border-radius:8px;padding:12px;font-family:monospace;font-size:12px">
+            <div style="color:var(--muted);text-align:center;padding:20px">暂无日志</div>
+          </div>
+        </details>
+      </div>
+
+      <!-- 错误信息区域 -->
+      <div id="errorSection" style="display:none;margin-bottom:24px">
+        <div class="alert alert-error">
+          <p class="alert-title" id="errorTitle">处理失败</p>
+          <p id="errorMessage" style="margin-bottom:12px"></p>
+          <p id="errorSuggestion" style="font-size:13px;color:var(--muted);margin-bottom:16px"></p>
+          <div id="errorDetails" style="display:none">
+            <details>
+              <summary style="cursor:pointer;font-size:13px;color:var(--accent)">查看详细错误信息</summary>
+              <pre id="errorTraceback" style="margin-top:12px;padding:12px;background:var(--bg);border-radius:6px;overflow-x:auto;font-size:11px"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按钮 -->
+      <div style="margin-top:24px;text-align:center">
+        <a href="/" class="pill" style="text-decoration:none;display:inline-flex;padding:10px 20px;font-size:13px">
+          返回首页
+          <span class="icon-wrap"><svg viewBox="0 0 12 12" stroke-width="1.6"><path d="M2.5 6h7M6 2.5L9.5 6 6 9.5"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var taskId = '{{ task_id }}';
+  var sessionId = '{{ session_id }}';
+  var progressBar = document.getElementById('progressBar');
+  var progressPercent = document.getElementById('progressPercent');
+  var progressStatus = document.getElementById('progressStatus');
+  var stepsContainer = document.getElementById('stepsContainer');
+  var logContainer = document.getElementById('logContainer');
+  var errorSection = document.getElementById('errorSection');
+
+  var pollTimer = setInterval(checkStatus, 2000);
+
+  // 步骤图标映射
+  var stepIcons = {
+    'pending': '',
+    'active': '🔄',
+    'done': '✅',
+    'error': '❌'
+  };
+
+  // 渲染步骤指示器
+  function renderSteps(steps) {
+    if (!steps || steps.length === 0) return;
+
+    var html = '<div style="display:flex;flex-direction:column;gap:8px">';
+    steps.forEach(function(step) {
+      var icon = stepIcons[step.status] || '⏳';
+      var isActive = step.status === 'active';
+      var style = isActive ? 'background:var(--bg-secondary);padding:12px;border-radius:8px;border-left:3px solid var(--accent)' : 'padding:12px;border-radius:8px';
+
+      html += '<div style="' + style + '">';
+      html += '<div style="display:flex;align-items:center;gap:10px">';
+      html += '<span style="font-size:18px">' + icon + '</span>';
+      html += '<div style="flex:1">';
+      html += '<div style="font-size:14px;font-weight:600">' + step.name + '</div>';
+      html += '<div style="font-size:12px;color:var(--muted);margin-top:2px">' + step.description + '</div>';
+      html += '</div>';
+      html += '</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+
+    stepsContainer.innerHTML = html;
+  }
+
+  // 渲染日志
+  function renderLogs(logEntries) {
+    if (!logEntries || logEntries.length === 0) {
+      logContainer.innerHTML = '<div style="color:var(--muted);text-align:center;padding:20px">暂无日志</div>';
+      return;
+    }
+
+    var html = '';
+    logEntries.forEach(function(entry) {
+      var color = 'var(--muted)';
+      if (entry.level === 'error') color = 'var(--error)';
+      else if (entry.level === 'warn') color = 'var(--warning)';
+      else if (entry.level === 'info') color = 'var(--text)';
+
+      html += '<div style="margin-bottom:6px;color:' + color + '">';
+      html += '<span style="color:var(--muted);margin-right:8px">[' + entry.time + ']</span>';
+      html += '<span>' + entry.message + '</span>';
+      html += '</div>';
+    });
+
+    logContainer.innerHTML = html;
+    logContainer.scrollTop = logContainer.scrollHeight;
+  }
+
+  // 显示错误
+  function showError(error) {
+    if (!error) return;
+
+    errorSection.style.display = 'block';
+    document.getElementById('errorTitle').textContent = error.title || '处理失败';
+    document.getElementById('errorMessage').textContent = error.message || '未知错误';
+    document.getElementById('errorSuggestion').textContent = error.suggestion || '';
+
+    if (error.traceback) {
+      document.getElementById('errorDetails').style.display = 'block';
+      document.getElementById('errorTraceback').textContent = error.traceback;
+    }
+  }
+
+  async function checkStatus() {
+    try {
+      var res = await fetch('/status/' + taskId);
+      var data = await res.json();
+
+      // 更新进度条
+      if (data.current !== undefined && data.total !== undefined) {
+        var pct = Math.round((data.current / data.total) * 100);
+        progressBar.style.width = pct + '%';
+        progressPercent.textContent = pct + '%';
+      }
+
+      // 更新状态文本
+      if (data.status) {
+        progressStatus.textContent = data.status;
+      }
+
+      // 更新步骤
+      if (data.steps) {
+        renderSteps(data.steps);
+      }
+
+      // 更新日志
+      if (data.log_entries) {
+        renderLogs(data.log_entries);
+      }
+
+      // 处理成功
+      if (data.state === 'SUCCESS') {
+        clearInterval(pollTimer);
+        progressBar.classList.add('bg-success');
+        progressStatus.textContent = '处理完成！';
+        setTimeout(function() { window.location.href = '/result/' + sessionId; }, 1500);
+      }
+      // 处理失败
+      else if (data.state === 'FAILURE') {
+        clearInterval(pollTimer);
+        progressBar.classList.add('bg-danger');
+        progressStatus.textContent = '处理失败';
+        showError(data.error);
+      }
+    } catch (err) {
+      console.error('查询状态失败:', err);
+    }
+  }
+
+  // 立即执行一次
+  checkStatus();
+});
+</script>
+{% endblock %}

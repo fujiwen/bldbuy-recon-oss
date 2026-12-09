@@ -1,0 +1,43 @@
+# ===== 环境变量与密钥（绝不提交）=====
+.env
+.env.*
+!.env.example
+
+# ===== 运行时数据与业务隐私（绝不提交）=====
+/uploads/
+/outputs/
+/logs/*
+!logs/.gitkeep
+*.log
+*.pid
+dump.rdb
+*.xlsx
+*.xls
+
+# ===== 内部部署脚本（含主机地址与凭据）=====
+/deploy.sh
+/deploy-to-28.sh
+
+# ===== 备份、缓存与临时文件 =====
+*_backup_*/
+*_backup_*.html
+*_backup_*.css
+*_backup_*.js
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.gz
+*.tar
+docker-offline-package/
+
+# ===== 编辑器与工具配置 =====
+/.trae
+/.claude
+/.opencode
+/.codebuddy
+/.vscode/
+/.agents/
+/.codegraph/
+/.superset/
